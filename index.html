@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Poly Annex Hostels — Premium Student Living, Kisumu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+/* ═══════════════════════════════════════════════
+   CSS VARIABLES & RESET
+═══════════════════════════════════════════════ */
+:root {
+  --midnight: #050d1a;
+  --navy: #0a1628;
+  --navy-mid: #0f2040;
+  --blue-glass: rgba(10,22,40,0.7);
+  --electric: #1e6fff;
+  --electric-glow: rgba(30,111,255,0.35);
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --white: #ffffff;
+  --grey-100: #f5f7fa;
+  --grey-200: #e8edf4;
+  --grey-400: #8fa3bf;
+  --grey-600: #4a6080;
+  --text-primary: #f0f4ff;
+  --text-secondary: #8fa3bf;
+  --glass-bg: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-hover: rgba(255,255,255,0.08);
+  --card-shadow: 0 24px 64px rgba(0,0,0,0.4);
+  --transition: cubic-bezier(0.4,0,0.2,1);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-ui: 'Space Grotesk', sans-serif;
+}
+[data-theme="light"] {
+  --midnight: #f0f4ff;
+  --navy: #e8edf4;
+  --navy-mid: #d8e4f4;
+  --blue-glass: rgba(240,244,255,0.8);
+  --glass-bg: rgba(255,255,255,0.7);
+  --glass-border: rgba(10,22,40,0.12);
+  --glass-hover: rgba(10,22,40,0.06);
+  --text-primary: #0a1628;
+  --text-secondary: #4a6080;
+  --card-shadow: 0 24px 64px rgba(10,22,40,0.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:var(--font-body);
+  background:var(--midnight);
+  color:var(--text-primary);
+  overflow-x:hidden;
+  transition:background 0.4s, color 0.4s;
+}
+::selection{background:var(--electric);color:#fff}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;outline:none;font-family:var(--font-ui)}
+input,textarea,select{font-family:var(--font-body);outline:none;border:none}
+
+/* ═══════════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════════ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--midnight)}
+::-webkit-scrollbar-thumb{background:var(--electric);border-radius:3px}
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  padding:1.25rem 2.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  background:transparent;
+  transition:background 0.5s var(--transition),padding 0.4s;
+}
+nav.scrolled{
+  background:var(--blue-glass);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--glass-border);
+  padding:.9rem 2.5rem;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:.75rem;
+}
+.nav-logo-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--electric),#1244bb);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:1.1rem;font-weight:600;
+  color:#fff;letter-spacing:-0.02em;box-shadow:0 4px 20px var(--electric-glow);
+}
+.nav-brand-text{
+  font-family:var(--font-ui);font-size:.95rem;font-weight:700;
+  letter-spacing:0.02em;color:var(--text-primary);
+}
+.nav-brand-sub{font-size:.65rem;font-weight:400;color:var(--text-secondary);letter-spacing:.05em}
+.nav-links{display:flex;align-items:center;gap:2rem}
+.nav-links a{
+  font-size:.85rem;font-weight:500;letter-spacing:.03em;
+  color:var(--text-secondary);transition:color .3s;text-transform:uppercase;
+}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.btn-nav{
+  padding:.55rem 1.4rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--electric),#1244bb);
+  color:#fff;font-size:.82rem;font-weight:600;letter-spacing:.04em;
+  transition:transform .2s,box-shadow .2s;
+  box-shadow:0 4px 20px var(--electric-glow);
+}
+.btn-nav:hover{transform:translateY(-2px);box-shadow:0 8px 28px var(--electric-glow)}
+.theme-toggle{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;transition:background .3s,transform .3s;
+}
+.theme-toggle:hover{background:var(--glass-hover);transform:rotate(20deg)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{
+  display:block;height:2px;width:24px;border-radius:2px;
+  background:var(--text-primary);transition:all .3s;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO SECTION
+═══════════════════════════════════════════════ */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 30%, rgba(30,111,255,.22) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 80%, rgba(201,168,76,.1) 0%, transparent 60%),
+    linear-gradient(160deg, var(--midnight) 0%, var(--navy) 100%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(var(--glass-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse at center, rgba(0,0,0,.5) 0%, transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse at center, rgba(0,0,0,.5) 0%, transparent 75%);
+}
+.hero-orb{
+  position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;
+  animation:orb-float 8s ease-in-out infinite;
+}
+.hero-orb-1{width:500px;height:500px;right:-100px;top:-100px;background:rgba(30,111,255,.18)}
+.hero-orb-2{width:350px;height:350px;left:-80px;bottom:-80px;background:rgba(201,168,76,.12);animation-delay:-3s}
+@keyframes orb-float{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,30px)}}
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1280px;margin:0 auto;padding:0 2.5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+  padding-top:6rem;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.4rem 1rem;border-radius:50px;
+  background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);
+  font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+  animation:fade-up .8s var(--transition) both;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(2.8rem,5vw,4.4rem);
+  font-weight:300;line-height:1.1;letter-spacing:-.02em;
+  color:var(--text-primary);margin-bottom:1.5rem;
+  animation:fade-up .8s .15s var(--transition) both;
+}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-title .highlight{
+  position:relative;color:var(--electric);
+  -webkit-text-stroke:1px rgba(30,111,255,.4);
+}
+.hero-desc{
+  font-size:1.05rem;line-height:1.8;color:var(--text-secondary);
+  max-width:480px;margin-bottom:2.5rem;
+  animation:fade-up .8s .3s var(--transition) both;
+}
+.hero-cta{
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  animation:fade-up .8s .45s var(--transition) both;
+}
+.btn-primary{
+  padding:.9rem 2.2rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--electric) 0%,#0e3da0 100%);
+  color:#fff;font-size:.9rem;font-weight:600;letter-spacing:.04em;
+  box-shadow:0 8px 32px var(--electric-glow);
+  transition:transform .25s,box-shadow .25s;display:flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(30,111,255,.5)}
+.btn-secondary{
+  padding:.9rem 2.2rem;border-radius:50px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  color:var(--text-primary);font-size:.9rem;font-weight:500;
+  transition:background .25s,border-color .25s,transform .25s;
+}
+.btn-secondary:hover{background:var(--glass-hover);border-color:rgba(255,255,255,.2);transform:translateY(-2px)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;
+  animation:fade-up .8s .6s var(--transition) both;
+}
+.hero-stat{
+  padding:1.25rem;border-radius:16px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  text-align:center;transition:background .3s,transform .3s;
+}
+.hero-stat:hover{background:var(--glass-hover);transform:translateY(-4px)}
+.stat-number{
+  font-family:var(--font-display);font-size:2rem;font-weight:600;
+  color:var(--electric);display:block;
+}
+.stat-label{font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);margin-top:.2rem;display:block}
+
+/* Hero Visual Side */
+.hero-visual{
+  position:relative;animation:fade-right .9s .4s var(--transition) both;
+}
+.hero-card-main{
+  border-radius:24px;overflow:hidden;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  box-shadow:var(--card-shadow);
+  aspect-ratio:4/5;
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-building-svg{width:100%;height:100%;object-fit:cover}
+.hero-float-card{
+  position:absolute;
+  padding:1rem 1.25rem;border-radius:16px;
+  background:var(--blue-glass);backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border);
+  box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.hero-float-card-1{bottom:-20px;left:-30px;animation:float 4s ease-in-out infinite}
+.hero-float-card-2{top:30px;right:-30px;animation:float 4s ease-in-out infinite;animation-delay:-2s}
+.float-card-title{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:.5rem}
+.float-card-val{font-size:1.5rem;font-weight:700;font-family:var(--font-ui);color:var(--text-primary)}
+.float-card-sub{font-size:.72rem;color:var(--text-secondary);margin-top:.15rem}
+.float-secure{display:flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:600;color:#22c55e}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade-right{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+/* ═══════════════════════════════════════════════
+   BOOKING SEARCH BAR
+═══════════════════════════════════════════════ */
+#search-bar{
+  position:relative;z-index:5;
+  max-width:1280px;margin:-3rem auto 0;padding:0 2.5rem;
+}
+.search-glass{
+  background:var(--glass-bg);backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border:1px solid var(--glass-border);border-radius:20px;
+  padding:1.5rem 2rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+  display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:1.5rem;align-items:end;
+}
+.search-field label{
+  display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-secondary);margin-bottom:.5rem;font-weight:600;
+}
+.search-field input,
+.search-field select{
+  width:100%;padding:.7rem 0;
+  background:transparent;border-bottom:1px solid var(--glass-border);
+  color:var(--text-primary);font-size:.95rem;
+  transition:border-color .3s;
+}
+.search-field input::placeholder{color:var(--grey-600)}
+.search-field input:focus,
+.search-field select:focus{border-color:var(--electric)}
+.search-field select option{background:var(--navy);color:var(--text-primary)}
+.btn-search{
+  padding:.85rem 2rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--electric),#1244bb);
+  color:#fff;font-size:.88rem;font-weight:600;letter-spacing:.04em;
+  box-shadow:0 6px 24px var(--electric-glow);
+  transition:transform .2s,box-shadow .2s;white-space:nowrap;
+}
+.btn-search:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(30,111,255,.5)}
+
+/* ═══════════════════════════════════════════════
+   SECTION STRUCTURE
+═══════════════════════════════════════════════ */
+section{padding:6rem 0}
+.container{max-width:1280px;margin:0 auto;padding:0 2.5rem}
+.section-label{
+  font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);font-weight:700;margin-bottom:1rem;
+  display:flex;align-items:center;gap:.75rem;
+}
+.section-label::before{content:'';display:block;width:28px;height:1px;background:var(--gold)}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(2rem,4vw,3.4rem);
+  font-weight:300;line-height:1.15;margin-bottom:1.25rem;color:var(--text-primary);
+}
+.section-title em{font-style:italic;color:var(--gold)}
+.section-desc{
+  font-size:1.05rem;line-height:1.8;color:var(--text-secondary);
+  max-width:520px;
+}
+.section-header{margin-bottom:3.5rem}
+
+/* ═══════════════════════════════════════════════
+   ROOMS SECTION
+═══════════════════════════════════════════════ */
+#rooms{background:var(--navy)}
+.rooms-filters{
+  display:flex;gap:.75rem;margin-bottom:3rem;flex-wrap:wrap;
+}
+.filter-btn{
+  padding:.5rem 1.4rem;border-radius:50px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  color:var(--text-secondary);font-size:.82rem;font-weight:500;
+  transition:all .25s;
+}
+.filter-btn.active,
+.filter-btn:hover{
+  background:var(--electric);border-color:var(--electric);color:#fff;
+}
+.rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:2rem}
+.room-card{
+  border-radius:24px;overflow:hidden;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  box-shadow:var(--card-shadow);
+  transition:transform .35s var(--transition),box-shadow .35s;
+}
+.room-card:hover{transform:translateY(-10px);box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.room-img-wrap{position:relative;aspect-ratio:16/10;overflow:hidden}
+.room-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;
+  transition:transform .6s var(--transition);
+}
+.room-card:hover .room-img-placeholder{transform:scale(1.06)}
+.room-badge{
+  position:absolute;top:1rem;right:1rem;
+  padding:.35rem .9rem;border-radius:50px;
+  font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+}
+.badge-available{background:rgba(34,197,94,.2);border:1px solid rgba(34,197,94,.4);color:#22c55e}
+.badge-limited{background:rgba(245,158,11,.2);border:1px solid rgba(245,158,11,.4);color:#f59e0b}
+.badge-booked{background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.4);color:#ef4444}
+.room-body{padding:1.75rem}
+.room-type{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.5rem}
+.room-name{font-family:var(--font-display);font-size:1.6rem;font-weight:400;color:var(--text-primary);margin-bottom:.6rem}
+.room-desc{font-size:.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:1.25rem}
+.room-amenities{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.amenity-tag{
+  padding:.3rem .8rem;border-radius:8px;
+  background:rgba(30,111,255,.1);border:1px solid rgba(30,111,255,.2);
+  font-size:.72rem;color:var(--electric);font-weight:500;
+}
+.room-footer{display:flex;align-items:center;justify-content:space-between}
+.room-price{
+  font-family:var(--font-ui);
+}
+.price-amount{font-size:1.6rem;font-weight:700;color:var(--text-primary)}
+.price-period{font-size:.78rem;color:var(--text-secondary);margin-top:.1rem}
+.btn-book{
+  padding:.65rem 1.4rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--electric),#1244bb);
+  color:#fff;font-size:.82rem;font-weight:600;letter-spacing:.03em;
+  box-shadow:0 4px 16px var(--electric-glow);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-book:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,111,255,.5)}
+
+/* ═══════════════════════════════════════════════
+   BOOKING FORM SECTION
+═══════════════════════════════════════════════ */
+#booking{
+  background:var(--midnight);position:relative;overflow:hidden;
+}
+#booking::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 50%, rgba(30,111,255,.12) 0%, transparent 65%);
+}
+.booking-layout{
+  display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start;
+}
+.booking-info-card{
+  padding:2.5rem;border-radius:24px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  position:sticky;top:8rem;
+}
+.booking-steps{margin-top:2rem}
+.step{
+  display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 0;
+  border-bottom:1px solid var(--glass-border);
+}
+.step:last-child{border-bottom:none}
+.step-num{
+  width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.8rem;font-weight:700;font-family:var(--font-ui);
+}
+.step-num.active{background:var(--electric);color:#fff;box-shadow:0 4px 16px var(--electric-glow)}
+.step-num.done{background:rgba(34,197,94,.2);border:1px solid rgba(34,197,94,.4);color:#22c55e}
+.step-num.pending{background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-secondary)}
+.step-info h4{font-size:.88rem;font-weight:600;margin-bottom:.2rem}
+.step-info p{font-size:.78rem;color:var(--text-secondary);line-height:1.6}
+
+/* Form Styles */
+.booking-form-wrap{
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:24px;padding:2.5rem;
+}
+.booking-form-wrap h3{
+  font-family:var(--font-display);font-size:1.8rem;font-weight:400;
+  margin-bottom:.5rem;color:var(--text-primary);
+}
+.booking-form-wrap p{font-size:.88rem;color:var(--text-secondary);margin-bottom:2rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.form-group{margin-bottom:1.5rem}
+.form-group label{
+  display:block;font-size:.75rem;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--text-secondary);margin-bottom:.6rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;padding:.85rem 1.1rem;border-radius:12px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  color:var(--text-primary);font-size:.92rem;
+  transition:border-color .3s,background .3s;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:var(--grey-600)}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--electric);
+  background:rgba(30,111,255,.05);
+}
+.form-group select option{background:var(--navy)}
+.form-group textarea{resize:vertical;min-height:100px}
+.btn-submit{
+  width:100%;padding:1.1rem;border-radius:14px;
+  background:linear-gradient(135deg,var(--electric),#1244bb);
+  color:#fff;font-size:.95rem;font-weight:600;letter-spacing:.04em;
+  box-shadow:0 8px 32px var(--electric-glow);
+  transition:transform .25s,box-shadow .25s;
+  display:flex;align-items:center;justify-content:center;gap:.6rem;
+}
+.btn-submit:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(30,111,255,.5)}
+
+/* ═══════════════════════════════════════════════
+   PAYMENT SECTION
+═══════════════════════════════════════════════ */
+#payment{background:var(--navy)}
+.payment-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:5rem;align-items:center}
+.payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.payment-card{
+  padding:1.5rem;border-radius:20px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  text-align:center;transition:all .3s;cursor:pointer;
+}
+.payment-card:hover,.payment-card.selected{
+  background:rgba(30,111,255,.1);border-color:var(--electric);
+  transform:translateY(-4px);
+}
+.payment-icon{font-size:2.2rem;margin-bottom:.75rem}
+.payment-name{font-size:.88rem;font-weight:600;color:var(--text-primary)}
+.payment-desc{font-size:.75rem;color:var(--text-secondary);margin-top:.25rem}
+.payment-primary{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,rgba(34,197,94,.1),rgba(34,197,94,.05));
+  border-color:rgba(34,197,94,.3);
+}
+.payment-primary:hover,.payment-primary.selected{border-color:#22c55e}
+.payment-primary .payment-icon{font-size:2.8rem}
+.secure-badges{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.secure-badge{
+  display:flex;align-items:center;gap:.5rem;
+  padding:.5rem 1rem;border-radius:50px;
+  background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.2);
+  font-size:.75rem;font-weight:600;color:#22c55e;
+}
+.payment-visual{
+  padding:2.5rem;border-radius:24px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+}
+.payment-flow{display:flex;flex-direction:column;gap:1rem}
+.flow-step{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.25rem;border-radius:14px;
+  background:rgba(255,255,255,.03);border:1px solid var(--glass-border);
+  transition:all .3s;
+}
+.flow-step:hover{background:var(--glass-hover);border-color:rgba(255,255,255,.15)}
+.flow-icon{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  background:rgba(30,111,255,.15);border:1px solid rgba(30,111,255,.25);
+}
+.flow-text h5{font-size:.88rem;font-weight:600;margin-bottom:.15rem}
+.flow-text p{font-size:.75rem;color:var(--text-secondary)}
+.flow-connector{
+  width:2px;height:24px;background:linear-gradient(to bottom,var(--electric),transparent);
+  margin-left:1.25rem;
+}
+
+/* ═══════════════════════════════════════════════
+   STUDENT PORTAL
+═══════════════════════════════════════════════ */
+#portal{background:var(--midnight)}
+.portal-layout{display:grid;grid-template-columns:280px 1fr;gap:2.5rem}
+.portal-sidebar{
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:24px;padding:1.5rem;
+  position:sticky;top:8rem;height:fit-content;
+}
+.portal-user{text-align:center;padding:1.5rem 0 2rem;border-bottom:1px solid var(--glass-border);margin-bottom:1.5rem}
+.user-avatar{
+  width:70px;height:70px;border-radius:50%;margin:0 auto 1rem;
+  background:linear-gradient(135deg,var(--electric),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;font-weight:700;font-family:var(--font-display);color:#fff;
+}
+.user-name{font-weight:600;margin-bottom:.2rem}
+.user-room{font-size:.8rem;color:var(--text-secondary)}
+.sidebar-nav{display:flex;flex-direction:column;gap:.25rem}
+.sidebar-link{
+  display:flex;align-items:center;gap:.8rem;
+  padding:.75rem 1rem;border-radius:12px;
+  font-size:.88rem;color:var(--text-secondary);
+  transition:all .25s;cursor:pointer;
+}
+.sidebar-link:hover,.sidebar-link.active{
+  background:rgba(30,111,255,.12);color:var(--electric);
+}
+.sidebar-link .icon{font-size:1.1rem}
+.portal-content>div{display:none}
+.portal-content>div.active{display:block}
+.portal-panel-title{
+  font-family:var(--font-display);font-size:1.6rem;font-weight:400;
+  margin-bottom:1.5rem;color:var(--text-primary);
+}
+.portal-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.portal-stat-card{
+  padding:1.5rem;border-radius:16px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+}
+.portal-stat-card .label{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:.5rem}
+.portal-stat-card .value{font-family:var(--font-ui);font-size:1.6rem;font-weight:700}
+.portal-stat-card .value.green{color:#22c55e}
+.portal-stat-card .value.blue{color:var(--electric)}
+.portal-stat-card .value.gold{color:var(--gold)}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:1rem 0;border-bottom:1px solid var(--glass-border)}
+.info-row:last-child{border-bottom:none}
+.info-key{font-size:.82rem;color:var(--text-secondary);font-weight:500}
+.info-val{font-size:.88rem;color:var(--text-primary);font-weight:600}
+.maintenance-form{padding:1.5rem;border-radius:20px;background:var(--glass-bg);border:1px solid var(--glass-border)}
+.issue-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem}
+.issue-chip{
+  padding:.45rem 1rem;border-radius:50px;cursor:pointer;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  font-size:.8rem;color:var(--text-secondary);transition:all .25s;
+}
+.issue-chip:hover,.issue-chip.selected{background:rgba(30,111,255,.15);border-color:var(--electric);color:var(--electric)}
+.upload-zone{
+  border:2px dashed var(--glass-border);border-radius:16px;padding:2.5rem;
+  text-align:center;cursor:pointer;transition:all .3s;
+}
+.upload-zone:hover{border-color:var(--electric);background:rgba(30,111,255,.05)}
+.upload-icon{font-size:2.5rem;margin-bottom:1rem}
+.upload-text{font-size:.88rem;color:var(--text-secondary)}
+.upload-text strong{color:var(--electric)}
+.doc-list{display:flex;flex-direction:column;gap:.75rem;margin-top:1.5rem}
+.doc-item{
+  display:flex;align-items:center;gap:1rem;padding:1rem;
+  border-radius:12px;background:var(--glass-bg);border:1px solid var(--glass-border);
+}
+.doc-icon{font-size:1.4rem}
+.doc-name{font-size:.85rem;font-weight:500;flex:1}
+.doc-status{font-size:.72rem;padding:.25rem .7rem;border-radius:50px}
+.doc-pending{background:rgba(245,158,11,.15);color:#f59e0b}
+.doc-verified{background:rgba(34,197,94,.15);color:#22c55e}
+
+/* ═══════════════════════════════════════════════
+   ANNOUNCEMENTS
+═══════════════════════════════════════════════ */
+#announcements{background:var(--navy)}
+.announcements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.announcement-card{
+  padding:1.75rem;border-radius:20px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.announcement-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.ann-urgent::before{background:linear-gradient(90deg,#ef4444,#f59e0b)}
+.ann-info::before{background:linear-gradient(90deg,var(--electric),#00bcd4)}
+.ann-event::before{background:linear-gradient(90deg,var(--gold),#f59e0b)}
+.announcement-card:hover{transform:translateY(-5px);box-shadow:var(--card-shadow)}
+.ann-category{
+  font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:.75rem;
+}
+.ann-urgent .ann-category{color:#ef4444}
+.ann-info .ann-category{color:var(--electric)}
+.ann-event .ann-category{color:var(--gold)}
+.ann-title{font-size:1.05rem;font-weight:600;margin-bottom:.5rem}
+.ann-body{font-size:.85rem;color:var(--text-secondary);line-height:1.7;margin-bottom:1rem}
+.ann-meta{font-size:.72rem;color:var(--grey-600);display:flex;align-items:center;gap:.5rem}
+
+/* ═══════════════════════════════════════════════
+   REVIEWS
+═══════════════════════════════════════════════ */
+#reviews{background:var(--midnight)}
+.reviews-layout{display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start}
+.overall-rating{
+  padding:3rem 2rem;border-radius:24px;text-align:center;
+  background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(30,111,255,.08));
+  border:1px solid rgba(201,168,76,.2);
+  position:sticky;top:8rem;
+}
+.rating-big{
+  font-family:var(--font-display);font-size:5rem;font-weight:300;
+  color:var(--gold);line-height:1;margin-bottom:.5rem;
+}
+.stars-row{display:flex;justify-content:center;gap:.25rem;margin:1rem 0}
+.star{color:var(--gold);font-size:1.4rem}
+.star.half{color:var(--grey-600)}
+.rating-count{font-size:.85rem;color:var(--text-secondary)}
+.rating-bars{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+.rating-bar-item{display:flex;align-items:center;gap.75rem;gap:.75rem}
+.bar-label{font-size:.78rem;color:var(--text-secondary);width:85px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:6px;border-radius:3px;background:var(--glass-border);overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--electric));transition:width 1.5s var(--transition)}
+.bar-pct{font-size:.75rem;font-weight:600;color:var(--text-primary);width:30px}
+.reviews-grid{display:grid;gap:1.5rem}
+.review-card{
+  padding:1.75rem;border-radius:20px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  transition:all .3s;
+}
+.review-card:hover{transform:translateY(-4px);box-shadow:var(--card-shadow)}
+.reviewer{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem}
+.reviewer-avatar{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;font-weight:700;font-family:var(--font-display);
+  flex-shrink:0;
+}
+.reviewer-name{font-weight:600;font-size:.9rem;margin-bottom:.2rem}
+.reviewer-room{font-size:.75rem;color:var(--text-secondary)}
+.review-stars{display:flex;gap:.15rem;margin-bottom:.9rem}
+.review-star{color:var(--gold);font-size:.9rem}
+.review-text{font-size:.9rem;color:var(--text-secondary);line-height:1.8}
+.review-date{font-size:.72rem;color:var(--grey-600);margin-top:.75rem}
+
+/* ═══════════════════════════════════════════════
+   LOCATION / CONTACT
+═══════════════════════════════════════════════ */
+#location{background:var(--navy)}
+.location-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:5rem;align-items:start}
+.location-info{display:flex;flex-direction:column;gap:1.5rem}
+.location-detail{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.25rem;border-radius:16px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  transition:all .3s;
+}
+.location-detail:hover{background:var(--glass-hover);transform:translateX(6px)}
+.detail-icon{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.detail-text h4{font-size:.88rem;font-weight:600;margin-bottom:.25rem}
+.detail-text p{font-size:.82rem;color:var(--text-secondary);line-height:1.6}
+.contact-buttons{display:flex;gap:1rem;margin-top:1rem;flex-wrap:wrap}
+.btn-call{
+  flex:1;padding:.85rem 1.4rem;border-radius:50px;
+  background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);
+  color:#22c55e;font-size:.85rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  transition:all .25s;
+}
+.btn-call:hover{background:rgba(34,197,94,.25);transform:translateY(-2px)}
+.btn-whatsapp{
+  flex:1;padding:.85rem 1.4rem;border-radius:50px;
+  background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);
+  color:#22c55e;font-size:.85rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  transition:all .25s;
+}
+.btn-whatsapp:hover{background:rgba(34,197,94,.25);transform:translateY(-2px)}
+.map-wrap{
+  border-radius:24px;overflow:hidden;
+  border:1px solid var(--glass-border);box-shadow:var(--card-shadow);
+  aspect-ratio:4/3;background:var(--glass-bg);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;
+  position:relative;
+}
+.map-placeholder-text{
+  text-align:center;padding:2rem;
+}
+.map-placeholder-text h3{font-family:var(--font-display);font-size:1.5rem;margin-bottom:.5rem}
+.map-placeholder-text p{font-size:.85rem;color:var(--text-secondary);margin-bottom:1.5rem}
+.btn-directions{
+  padding:.75rem 1.75rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--electric),#1244bb);
+  color:#fff;font-size:.85rem;font-weight:600;
+  box-shadow:0 4px 16px var(--electric-glow);transition:all .25s;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-directions:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,111,255,.5)}
+
+/* ═══════════════════════════════════════════════
+   ADMIN DASHBOARD
+═══════════════════════════════════════════════ */
+#admin{background:var(--midnight)}
+.admin-login{
+  max-width:440px;margin:0 auto;
+  padding:3rem;border-radius:24px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  text-align:center;
+}
+.admin-icon{font-size:3rem;margin-bottom:1rem}
+.admin-panel{display:none}
+.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem}
+.admin-stat{
+  padding:1.5rem;border-radius:16px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  text-align:center;
+}
+.admin-stat .num{font-family:var(--font-ui);font-size:2rem;font-weight:700;color:var(--electric)}
+.admin-stat .lbl{font-size:.72rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-top:.25rem}
+.admin-tabs{display:flex;gap:.5rem;margin-bottom:2rem;overflow-x:auto;padding-bottom:.5rem}
+.admin-tab{
+  padding:.6rem 1.4rem;border-radius:50px;white-space:nowrap;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  color:var(--text-secondary);font-size:.82rem;font-weight:500;cursor:pointer;
+  transition:all .25s;
+}
+.admin-tab.active,.admin-tab:hover{background:var(--electric);border-color:var(--electric);color:#fff}
+.data-table{
+  width:100%;border-collapse:collapse;
+  background:var(--glass-bg);border-radius:16px;overflow:hidden;
+  border:1px solid var(--glass-border);
+}
+.data-table th{
+  padding:1rem 1.25rem;text-align:left;
+  font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--text-secondary);border-bottom:1px solid var(--glass-border);
+  background:rgba(255,255,255,.02);
+}
+.data-table td{
+  padding:.9rem 1.25rem;font-size:.85rem;color:var(--text-primary);
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(255,255,255,.02)}
+.status-pill{padding:.3rem .8rem;border-radius:50px;font-size:.72rem;font-weight:600}
+
+/* ═══════════════════════════════════════════════
+   AI CHATBOT
+═══════════════════════════════════════════════ */
+.chatbot-bubble{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,var(--electric),#1244bb);
+  box-shadow:0 8px 32px var(--electric-glow);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+  animation:pulse-ring 3s infinite;
+}
+.chatbot-bubble:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(30,111,255,.6)}
+@keyframes pulse-ring{
+  0%{box-shadow:0 8px 32px var(--electric-glow)}
+  50%{box-shadow:0 8px 32px var(--electric-glow),0 0 0 12px rgba(30,111,255,.08)}
+  100%{box-shadow:0 8px 32px var(--electric-glow)}
+}
+.chatbot-window{
+  position:fixed;bottom:6rem;right:2rem;z-index:998;
+  width:360px;max-height:520px;
+  background:var(--blue-glass);backdrop-filter:blur(24px);
+  border:1px solid var(--glass-border);border-radius:24px;
+  box-shadow:0 32px 80px rgba(0,0,0,.5);
+  display:none;flex-direction:column;overflow:hidden;
+}
+.chatbot-window.open{display:flex}
+.chatbot-header{
+  padding:1.25rem 1.5rem;border-bottom:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.chatbot-agent{display:flex;align-items:center;gap:.75rem}
+.agent-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--electric),var(--gold));
+  display:flex;align-items:center;justify-content:center;font-size:.9rem;
+}
+.agent-name{font-weight:600;font-size:.9rem}
+.agent-status{font-size:.7rem;color:#22c55e}
+.chatbot-close{font-size:1.1rem;cursor:pointer;color:var(--text-secondary);transition:color .2s}
+.chatbot-close:hover{color:var(--text-primary)}
+.chatbot-messages{flex:1;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:.75rem}
+.chat-msg{max-width:80%;padding:.7rem 1rem;border-radius:16px;font-size:.85rem;line-height:1.6}
+.chat-msg.bot{
+  background:rgba(30,111,255,.15);border:1px solid rgba(30,111,255,.2);
+  color:var(--text-primary);align-self:flex-start;border-bottom-left-radius:4px;
+}
+.chat-msg.user{
+  background:linear-gradient(135deg,var(--electric),#1244bb);
+  color:#fff;align-self:flex-end;border-bottom-right-radius:4px;
+}
+.chatbot-input-area{
+  padding:1rem 1.25rem;border-top:1px solid var(--glass-border);
+  display:flex;gap:.75rem;align-items:center;
+}
+.chatbot-input{
+  flex:1;background:var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:50px;padding:.6rem 1.1rem;
+  color:var(--text-primary);font-size:.85rem;
+}
+.chatbot-input::placeholder{color:var(--grey-600)}
+.chatbot-send{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--electric),#1244bb);
+  color:#fff;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:transform .2s;
+}
+.chatbot-send:hover{transform:scale(1.1)}
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+footer{
+  background:var(--midnight);border-top:1px solid var(--glass-border);
+  padding:5rem 0 2rem;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:4rem}
+.footer-brand p{font-size:.88rem;color:var(--text-secondary);line-height:1.8;margin:1rem 0 1.5rem;max-width:280px}
+.footer-socials{display:flex;gap:.75rem}
+.social-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  transition:all .25s;
+}
+.social-btn:hover{background:var(--electric);border-color:var(--electric);transform:translateY(-3px)}
+.footer-col h4{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--text-primary);margin-bottom:1.25rem}
+.footer-col ul{display:flex;flex-direction:column;gap:.6rem;list-style:none}
+.footer-col ul li a{font-size:.85rem;color:var(--text-secondary);transition:color .25s}
+.footer-col ul li a:hover{color:var(--text-primary)}
+.footer-bottom{
+  border-top:1px solid var(--glass-border);padding-top:2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-copy{font-size:.8rem;color:var(--grey-600)}
+.footer-legal{display:flex;gap:1.5rem}
+.footer-legal a{font-size:.8rem;color:var(--grey-600);transition:color .25s}
+.footer-legal a:hover{color:var(--text-secondary)}
+
+/* ═══════════════════════════════════════════════
+   MODAL / CONFIRMATION
+═══════════════════════════════════════════════ */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(5,13,26,.85);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;padding:2rem;
+}
+.modal-overlay.open{display:flex}
+.modal-box{
+  background:var(--navy);border:1px solid var(--glass-border);
+  border-radius:28px;padding:3rem;max-width:500px;width:100%;
+  box-shadow:0 40px 100px rgba(0,0,0,.6);
+  animation:modal-in .4s var(--transition);text-align:center;
+}
+@keyframes modal-in{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-icon{font-size:4rem;margin-bottom:1.5rem}
+.modal-title{font-family:var(--font-display);font-size:1.9rem;font-weight:400;margin-bottom:.75rem}
+.modal-desc{font-size:.92rem;color:var(--text-secondary);line-height:1.8;margin-bottom:2rem}
+.modal-summary{
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:16px;padding:1.5rem;margin-bottom:2rem;text-align:left;
+}
+.summary-row{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--glass-border);font-size:.88rem}
+.summary-row:last-child{border-bottom:none}
+.summary-key{color:var(--text-secondary)}
+.summary-val{font-weight:600}
+
+/* ═══════════════════════════════════════════════
+   VIRTUAL TOUR
+═══════════════════════════════════════════════ */
+#tour{background:var(--navy)}
+.tour-wrap{
+  border-radius:24px;overflow:hidden;border:1px solid var(--glass-border);
+  position:relative;aspect-ratio:16/7;
+  background:var(--glass-bg);display:flex;align-items:center;justify-content:center;
+}
+.tour-scene{
+  text-align:center;padding:3rem;
+}
+.tour-360-icon{font-size:5rem;margin-bottom:1rem;animation:spin-slow 8s linear infinite;display:inline-block}
+@keyframes spin-slow{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+.tour-controls{display:flex;gap:1rem;margin-top:1.5rem;justify-content:center;flex-wrap:wrap}
+.tour-room-btn{
+  padding:.6rem 1.4rem;border-radius:50px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  color:var(--text-secondary);font-size:.82rem;font-weight:500;cursor:pointer;
+  transition:all .25s;
+}
+.tour-room-btn:hover,.tour-room-btn.active{background:var(--electric);border-color:var(--electric);color:#fff}
+
+/* ═══════════════════════════════════════════════
+   ANIMATED COUNTERS
+═══════════════════════════════════════════════ */
+.counter-section{
+  background:linear-gradient(135deg,rgba(30,111,255,.08),rgba(201,168,76,.08));
+  border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);
+  padding:4rem 0;
+}
+.counters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem}
+.counter-item{text-align:center}
+.counter-num{
+  font-family:var(--font-display);font-size:3.5rem;font-weight:300;
+  color:var(--text-primary);display:block;line-height:1;
+}
+.counter-num span{color:var(--electric)}
+.counter-label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary);margin-top:.75rem;display:block}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS ON SCROLL
+═══════════════════════════════════════════════ */
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity .8s var(--transition),transform .8s var(--transition);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{
+  opacity:0;transform:translateX(-40px);
+  transition:opacity .8s var(--transition),transform .8s var(--transition);
+}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{
+  opacity:0;transform:translateX(40px);
+  transition:opacity .8s var(--transition),transform .8s var(--transition);
+}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ═══════════════════════════════════════════════
+   MOBILE NAV
+═══════════════════════════════════════════════ */
+.mobile-menu{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(5,13,26,.97);backdrop-filter:blur(20px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;
+  padding:2rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--font-display);font-size:2rem;font-weight:300;
+  color:var(--text-primary);transition:color .3s;
+}
+.mobile-menu a:hover{color:var(--electric)}
+.mobile-close{
+  position:absolute;top:2rem;right:2rem;
+  font-size:1.5rem;cursor:pointer;color:var(--text-secondary);
+  width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--glass-bg);border:1px solid var(--glass-border);
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem;padding-top:8rem}
+  .hero-visual{display:none}
+  .booking-layout,.payment-layout,.location-layout,.reviews-layout{grid-template-columns:1fr}
+  .portal-layout{grid-template-columns:1fr}
+  .portal-sidebar{position:static}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .admin-grid{grid-template-columns:repeat(2,1fr)}
+  .counters-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  nav.scrolled{padding:.75rem 1.5rem}
+  .nav-links{display:none}
+  .btn-nav{display:none}
+  .hamburger{display:flex}
+  .search-glass{grid-template-columns:1fr;gap:1rem}
+  #search-bar{margin-top:0}
+  .hero-stats{grid-template-columns:1fr}
+  .rooms-grid{grid-template-columns:1fr}
+  .payment-methods{grid-template-columns:1fr}
+  .payment-primary{grid-column:1}
+  .footer-grid{grid-template-columns:1fr}
+  .admin-grid{grid-template-columns:1fr 1fr}
+  .hero-inner{padding:0 1.5rem;padding-top:7rem}
+  .container{padding:0 1.5rem}
+  section{padding:4rem 0}
+  .form-row{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+  .counters-grid{grid-template-columns:1fr 1fr}
+  .chatbot-window{width:calc(100vw - 3rem);right:1.5rem}
+}
+
+/* Loading screen */
+#loading{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--midnight);display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1.5rem;
+  transition:opacity .6s, visibility .6s;
+}
+#loading.hidden{opacity:0;visibility:hidden}
+.loading-logo{
+  font-family:var(--font-display);font-size:2rem;font-weight:300;
+  color:var(--text-primary);letter-spacing:.05em;
+}
+.loading-bar{
+  width:200px;height:2px;background:var(--glass-border);border-radius:1px;overflow:hidden;
+}
+.loading-fill{
+  height:100%;background:linear-gradient(90deg,var(--electric),var(--gold));
+  border-radius:1px;animation:load-bar 1.8s var(--transition) forwards;
+}
+@keyframes load-bar{from{width:0}to{width:100%}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ LOADING ══════════════════════════ -->
+<div id="loading">
+  <div class="loading-logo">Poly Annex Hostels</div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+  <p style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary)">Kisumu · Premium Student Living</p>
+</div>
+
+<!-- ══════════════════════════ NAVIGATION ══════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo-mark">PA</div>
+    <div>
+      <div class="nav-brand-text">Poly Annex</div>
+      <div class="nav-brand-sub">HOSTELS · KISUMU</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#rooms">Rooms</a>
+    <a href="#booking">Book</a>
+    <a href="#portal">Portal</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#location">Contact</a>
+    <a href="#admin" onclick="showAdminLogin()">Admin</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+    <button class="btn-nav" onclick="scrollToSection('booking')">Book Now</button>
+    <div class="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mobile-close" onclick="toggleMobileMenu()">✕</span>
+  <a href="#rooms" onclick="toggleMobileMenu()">Rooms</a>
+  <a href="#booking" onclick="toggleMobileMenu()">Book Now</a>
+  <a href="#portal" onclick="toggleMobileMenu()">Student Portal</a>
+  <a href="#reviews" onclick="toggleMobileMenu()">Reviews</a>
+  <a href="#location" onclick="toggleMobileMenu()">Contact</a>
+  <a href="#admin" onclick="toggleMobileMenu();showAdminLogin()">Admin</a>
+</div>
+
+<!-- ══════════════════════════ HERO ══════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Available Now · Kisumu's Finest
+      </div>
+      <h1 class="hero-title">
+        Comfortable Student <em>Living</em> in <span class="highlight">Kisumu</span>
+      </h1>
+      <p class="hero-desc">
+        Poly Annex Hostels offers safe, modern and affordable student accommodation located in Polyview Estate — where comfort meets community.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="scrollToSection('booking')">
+          🏠 Book Your Room
+        </button>
+        <button class="btn-secondary" onclick="scrollToSection('rooms')">
+          Check Availability
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-number" data-count="98">0</span>
+          <span class="stat-label">% Satisfaction</span>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-number" data-count="12">0</span>
+          <span class="stat-label">Rooms Available</span>
+        </div>
+        <div class="hero-stat" style="position:relative">
+          <span class="stat-number" style="font-size:1.4rem">🔐 Safe</span>
+          <span class="stat-label">Secure Payments</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <!-- Illustrated Building SVG -->
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#050d1a"/>
+              <stop offset="100%" style="stop-color:#0f2040"/>
+            </linearGradient>
+            <linearGradient id="buildGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#1244bb"/>
+              <stop offset="100%" style="stop-color:#0a1628"/>
+            </linearGradient>
+            <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:rgba(30,111,255,0);"/>
+              <stop offset="50%" style="stop-color:rgba(30,111,255,0.3);"/>
+              <stop offset="100%" style="stop-color:rgba(30,111,255,0);"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Sky -->
+          <rect width="400" height="500" fill="url(#skyGrad)"/>
+          <!-- Stars -->
+          <circle cx="50" cy="40" r="1.5" fill="#fff" opacity=".6"/>
+          <circle cx="120" cy="20" r="1" fill="#fff" opacity=".4"/>
+          <circle cx="200" cy="50" r="1.5" fill="#fff" opacity=".5"/>
+          <circle cx="300" cy="30" r="1" fill="#fff" opacity=".7"/>
+          <circle cx="350" cy="60" r="1.5" fill="#fff" opacity=".4"/>
+          <circle cx="80" cy="80" r="1" fill="#fff" opacity=".3"/>
+          <circle cx="320" cy="10" r="1" fill="#fff" opacity=".6"/>
+          <!-- Moon -->
+          <circle cx="340" cy="60" r="22" fill="#c9a84c" opacity=".15"/>
+          <circle cx="348" cy="55" r="18" fill="url(#skyGrad)"/>
+          <!-- Ground glow -->
+          <ellipse cx="200" cy="460" rx="180" ry="30" fill="url(#glowGrad)"/>
+          <!-- Main Building Body -->
+          <rect x="60" y="160" width="280" height="300" fill="url(#buildGrad)" rx="4"/>
+          <!-- Building Top Accent -->
+          <rect x="80" y="150" width="240" height="15" fill="#1e6fff" opacity=".4" rx="2"/>
+          <!-- Roof / Parapet -->
+          <rect x="55" y="135" width="290" height="30" fill="#0d2050" rx="4"/>
+          <!-- Building Facade Lines -->
+          <line x1="60" y1="220" x2="340" y2="220" stroke="rgba(30,111,255,0.15)" stroke-width="1"/>
+          <line x1="60" y1="280" x2="340" y2="280" stroke="rgba(30,111,255,0.15)" stroke-width="1"/>
+          <line x1="60" y1="340" x2="340" y2="340" stroke="rgba(30,111,255,0.15)" stroke-width="1"/>
+          <line x1="60" y1="400" x2="340" y2="400" stroke="rgba(30,111,255,0.15)" stroke-width="1"/>
+          <!-- Vertical columns -->
+          <line x1="130" y1="160" x2="130" y2="460" stroke="rgba(30,111,255,0.1)" stroke-width="1"/>
+          <line x1="200" y1="160" x2="200" y2="460" stroke="rgba(30,111,255,0.1)" stroke-width="1"/>
+          <line x1="270" y1="160" x2="270" y2="460" stroke="rgba(30,111,255,0.1)" stroke-width="1"/>
+          <!-- Windows Floor 1 -->
+          <rect x="80" y="175" width="36" height="28" rx="3" fill="#1e6fff" opacity=".6" filter="url(#glow)"/>
+          <rect x="130" y="175" width="36" height="28" rx="3" fill="#1e6fff" opacity=".3"/>
+          <rect x="180" y="175" width="36" height="28" rx="3" fill="#c9a84c" opacity=".5" filter="url(#glow)"/>
+          <rect x="230" y="175" width="36" height="28" rx="3" fill="#1e6fff" opacity=".4"/>
+          <rect x="280" y="175" width="36" height="28" rx="3" fill="#1e6fff" opacity=".6" filter="url(#glow)"/>
+          <!-- Windows Floor 2 -->
+          <rect x="80" y="235" width="36" height="28" rx="3" fill="#1e6fff" opacity=".3"/>
+          <rect x="130" y="235" width="36" height="28" rx="3" fill="#1e6fff" opacity=".6" filter="url(#glow)"/>
+          <rect x="180" y="235" width="36" height="28" rx="3" fill="#c9a84c" opacity=".3"/>
+          <rect x="230" y="235" width="36" height="28" rx="3" fill="#1e6fff" opacity=".5" filter="url(#glow)"/>
+          <rect x="280" y="235" width="36" height="28" rx="3" fill="#1e6fff" opacity=".2"/>
+          <!-- Windows Floor 3 -->
+          <rect x="80" y="295" width="36" height="28" rx="3" fill="#c9a84c" opacity=".4" filter="url(#glow)"/>
+          <rect x="130" y="295" width="36" height="28" rx="3" fill="#1e6fff" opacity=".5"/>
+          <rect x="180" y="295" width="36" height="28" rx="3" fill="#1e6fff" opacity=".6" filter="url(#glow)"/>
+          <rect x="230" y="295" width="36" height="28" rx="3" fill="#1e6fff" opacity=".3"/>
+          <rect x="280" y="295" width="36" height="28" rx="3" fill="#c9a84c" opacity=".5" filter="url(#glow)"/>
+          <!-- Windows Floor 4 -->
+          <rect x="80" y="355" width="36" height="28" rx="3" fill="#1e6fff" opacity=".5"/>
+          <rect x="130" y="355" width="36" height="28" rx="3" fill="#1e6fff" opacity=".3" filter="url(#glow)"/>
+          <rect x="180" y="355" width="36" height="28" rx="3" fill="#1e6fff" opacity=".6"/>
+          <rect x="230" y="355" width="36" height="28" rx="3" fill="#c9a84c" opacity=".4" filter="url(#glow)"/>
+          <rect x="280" y="355" width="36" height="28" rx="3" fill="#1e6fff" opacity=".4"/>
+          <!-- Door -->
+          <rect x="170" y="410" width="60" height="50" rx="4" fill="#0a1628"/>
+          <rect x="175" y="415" width="22" height="45" rx="2" fill="#1e6fff" opacity=".3"/>
+          <rect x="203" y="415" width="22" height="45" rx="2" fill="#1e6fff" opacity=".3"/>
+          <!-- Steps -->
+          <rect x="155" y="455" width="90" height="8" rx="2" fill="#0d2050"/>
+          <rect x="145" y="460" width="110" height="6" rx="2" fill="#0a1628"/>
+          <!-- Ground/sidewalk -->
+          <rect x="0" y="460" width="400" height="40" fill="#08111f"/>
+          <!-- Path -->
+          <rect x="155" y="455" width="90" height="50" fill="#0d1828"/>
+          <!-- Sign -->
+          <rect x="155" y="100" width="90" height="32" rx="6" fill="#1e6fff" opacity=".9"/>
+          <text x="200" y="117" text-anchor="middle" font-family="serif" font-size="7" fill="#fff" font-weight="300">POLY ANNEX</text>
+          <text x="200" y="127" text-anchor="middle" font-family="serif" font-size="6" fill="rgba(255,255,255,0.7)">HOSTELS · EST. 2020</text>
+          <!-- Antenna/Flag -->
+          <line x1="200" y1="135" x2="200" y2="80" stroke="#1e6fff" stroke-width="2" opacity=".6"/>
+          <polygon points="200,82 220,88 200,94" fill="#c9a84c" opacity=".8"/>
+          <!-- Foreground trees -->
+          <ellipse cx="55" cy="430" rx="30" ry="45" fill="#0d1f10" opacity=".7"/>
+          <rect x="50" y="455" width="10" height="20" fill="#0a150b" opacity=".7"/>
+          <ellipse cx="345" cy="430" rx="30" ry="45" fill="#0d1f10" opacity=".7"/>
+          <rect x="340" y="455" width="10" height="20" fill="#0a150b" opacity=".7"/>
+          <!-- Animated lights glow overlay -->
+          <rect x="60" y="160" width="280" height="300" fill="url(#glowGrad)" opacity=".1" rx="4"/>
+        </svg>
+      </div>
+
+      <div class="hero-float-card hero-float-card-1">
+        <div class="float-card-title">Monthly Rent From</div>
+        <div class="float-card-val">KSh 7,500</div>
+        <div class="float-card-sub">All utilities included</div>
+      </div>
+
+      <div class="hero-float-card hero-float-card-2">
+        <div class="float-secure">✅ Verified &amp; Secure</div>
+        <div style="font-size:.75rem;color:var(--text-secondary);margin-top:.35rem">M-Pesa · Cards Accepted</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ SEARCH BAR ══════════════════════════ -->
+<div id="search-bar" style="padding-top:4rem">
+  <div class="search-glass">
+    <div class="search-field">
+      <label>Room Type</label>
+      <select id="sroomType">
+        <option value="">All Rooms</option>
+        <option>Double Room</option>
+        <option>Bedsitter</option>
+      </select>
+    </div>
+    <div class="search-field">
+      <label>Move-in Date</label>
+      <input type="date" id="smoveDate" />
+    </div>
+    <div class="search-field">
+      <label>Budget (KSh/mo)</label>
+      <input type="number" placeholder="e.g. 10000" id="sbudget" />
+    </div>
+    <button class="btn-search" onclick="checkAvailability()">🔍 Check Availability</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════ COUNTERS ══════════════════════════ -->
+<div class="counter-section" style="margin-top:4rem">
+  <div class="container">
+    <div class="counters-grid">
+      <div class="counter-item reveal">
+        <span class="counter-num"><span class="count" data-target="200">0</span><span style="color:var(--gold)">+</span></span>
+        <span class="counter-label">Happy Students</span>
+      </div>
+      <div class="counter-item reveal" style="transition-delay:.1s">
+        <span class="counter-num"><span class="count" data-target="4">0</span><span style="color:var(--gold)">yr</span></span>
+        <span class="counter-label">Years Running</span>
+      </div>
+      <div class="counter-item reveal" style="transition-delay:.2s">
+        <span class="counter-num"><span class="count" data-target="98">0</span><span style="color:var(--gold)">%</span></span>
+        <span class="counter-label">Satisfaction Rate</span>
+      </div>
+      <div class="counter-item reveal" style="transition-delay:.3s">
+        <span class="counter-num"><span class="count" data-target="24">0</span><span style="color:var(--gold)">h</span></span>
+        <span class="counter-label">Security Coverage</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ ROOMS ══════════════════════════ -->
+<section id="rooms">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Accommodation</div>
+      <h2 class="section-title reveal">Choose Your <em>Perfect Room</em></h2>
+      <p class="section-desc reveal" style="transition-delay:.1s">Each room is thoughtfully designed for student comfort — with all the essentials for productive study and restful living.</p>
+    </div>
+
+    <div class="rooms-filters">
+      <button class="filter-btn active" onclick="filterRooms('all',this)">All Rooms</button>
+      <button class="filter-btn" onclick="filterRooms('available',this)">Available</button>
+      <button class="filter-btn" onclick="filterRooms('limited',this)">Limited</button>
+      <button class="filter-btn" onclick="filterRooms('double',this)">Double Room</button>
+      <button class="filter-btn" onclick="filterRooms('bedsitter',this)">Bedsitter</button>
+    </div>
+
+    <div class="rooms-grid" id="roomsGrid">
+
+      <!-- Room 1: Double Room A -->
+      <div class="room-card reveal" data-type="double" data-avail="available">
+        <div class="room-img-wrap">
+          <div class="room-img-placeholder" style="background:linear-gradient(135deg,#0a1628,#1e3a6e)">
+            <svg width="120" height="120" viewBox="0 0 80 80" fill="none">
+              <rect x="5" y="30" width="70" height="40" rx="4" fill="rgba(30,111,255,0.3)" stroke="rgba(30,111,255,0.5)" stroke-width="1"/>
+              <rect x="10" y="25" width="28" height="20" rx="3" fill="rgba(30,111,255,0.4)" stroke="rgba(30,111,255,0.6)" stroke-width="1"/>
+              <rect x="42" y="25" width="28" height="20" rx="3" fill="rgba(30,111,255,0.4)" stroke="rgba(30,111,255,0.6)" stroke-width="1"/>
+              <rect x="30" y="50" width="20" height="20" rx="2" fill="rgba(201,168,76,0.3)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+              <rect x="5" y="68" width="70" height="4" rx="2" fill="rgba(30,111,255,0.2)"/>
+            </svg>
+          </div>
+          <span class="room-badge badge-available">● Available</span>
+        </div>
+        <div class="room-body">
+          <div class="room-type">Double Room — Unit A</div>
+          <div class="room-name">Shared Comfort Suite</div>
+          <div class="room-desc">Shared by 2 students. Spacious room with individual study zones, natural lighting, and a secure environment.</div>
+          <div class="room-amenities">
+            <span class="amenity-tag">📚 Study Desk</span>
+            <span class="amenity-tag">🪴 Wardrobe</span>
+            <span class="amenity-tag">📶 High-Speed WiFi</span>
+            <span class="amenity-tag">🔒 Secure</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">
+              <div class="price-amount">KSh 10,000</div>
+              <div class="price-period">per month / per student</div>
+            </div>
+            <button class="btn-book" onclick="openBookingForm('Double Room')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 2: Double Room B -->
+      <div class="room-card reveal" data-type="double" data-avail="limited" style="transition-delay:.1s">
+        <div class="room-img-wrap">
+          <div class="room-img-placeholder" style="background:linear-gradient(135deg,#1a0d2e,#2a1060)">
+            <svg width="120" height="120" viewBox="0 0 80 80" fill="none">
+              <rect x="5" y="30" width="70" height="40" rx="4" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+              <rect x="10" y="25" width="28" height="20" rx="3" fill="rgba(201,168,76,0.3)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+              <rect x="42" y="25" width="28" height="20" rx="3" fill="rgba(201,168,76,0.3)" stroke="rgba(201,168,76,0.5)" stroke-width="1"/>
+              <rect x="30" y="50" width="20" height="20" rx="2" fill="rgba(30,111,255,0.3)" stroke="rgba(30,111,255,0.5)" stroke-width="1"/>
+              <circle cx="40" cy="15" r="8" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+            </svg>
+          </div>
+          <span class="room-badge badge-limited">⚡ Limited</span>
+        </div>
+        <div class="room-body">
+          <div class="room-type">Double Room — Unit B</div>
+          <div class="room-name">Premium Double Suite</div>
+          <div class="room-desc">Shared by 2 students. Corner unit with extra natural light, personal storage areas, and shared modern facilities.</div>
+          <div class="room-amenities">
+            <span class="amenity-tag">📚 Study Desk</span>
+            <span class="amenity-tag">🪴 Wardrobe</span>
+            <span class="amenity-tag">🚿 Shared Bath</span>
+            <span class="amenity-tag">📶 WiFi</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">
+              <div class="price-amount">KSh 10,000</div>
+              <div class="price-period">per month / per student</div>
+            </div>
+            <button class="btn-book" onclick="openBookingForm('Double Room')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 3: Bedsitter A -->
+      <div class="room-card reveal" data-type="bedsitter" data-avail="available" style="transition-delay:.2s">
+        <div class="room-img-wrap">
+          <div class="room-img-placeholder" style="background:linear-gradient(135deg,#0a1e10,#0d2e1a)">
+            <svg width="120" height="120" viewBox="0 0 80 80" fill="none">
+              <rect x="8" y="15" width="64" height="55" rx="5" fill="rgba(34,197,94,0.15)" stroke="rgba(34,197,94,0.3)" stroke-width="1"/>
+              <rect x="15" y="20" width="22" height="18" rx="2" fill="rgba(34,197,94,0.25)" stroke="rgba(34,197,94,0.4)" stroke-width="1"/>
+              <rect x="43" y="20" width="22" height="18" rx="2" fill="rgba(34,197,94,0.25)" stroke="rgba(34,197,94,0.4)" stroke-width="1"/>
+              <rect x="15" y="45" width="20" height="18" rx="2" fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+              <rect x="42" y="45" width="22" height="12" rx="2" fill="rgba(34,197,94,0.2)" stroke="rgba(34,197,94,0.35)" stroke-width="1"/>
+              <circle cx="40" cy="10" r="5" fill="rgba(201,168,76,0.3)"/>
+            </svg>
+          </div>
+          <span class="room-badge badge-available">● Available</span>
+        </div>
+        <div class="room-body">
+          <div class="room-type">Bedsitter — Self-Contained</div>
+          <div class="room-name">Studio Bedsitter</div>
+          <div class="room-desc">Your own private space. Self-contained unit with kitchenette, private bathroom, and a comfortable study corner.</div>
+          <div class="room-amenities">
+            <span class="amenity-tag">🍳 Kitchenette</span>
+            <span class="amenity-tag">🚿 Private Bath</span>
+            <span class="amenity-tag">📚 Study Area</span>
+            <span class="amenity-tag">📶 WiFi</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">
+              <div class="price-amount">KSh 7,500</div>
+              <div class="price-period">per semester</div>
+            </div>
+            <button class="btn-book" onclick="openBookingForm('Bedsitter')">Book Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Room 4: Bedsitter B -->
+      <div class="room-card reveal" data-type="bedsitter" data-avail="booked" style="transition-delay:.3s">
+        <div class="room-img-wrap">
+          <div class="room-img-placeholder" style="background:linear-gradient(135deg,#1a1020,#2e1040)">
+            <svg width="120" height="120" viewBox="0 0 80 80" fill="none">
+              <rect x="8" y="15" width="64" height="55" rx="5" fill="rgba(239,68,68,0.1)" stroke="rgba(239,68,68,0.25)" stroke-width="1"/>
+              <rect x="15" y="20" width="22" height="18" rx="2" fill="rgba(239,68,68,0.2)" stroke="rgba(239,68,68,0.3)" stroke-width="1"/>
+              <rect x="43" y="20" width="22" height="18" rx="2" fill="rgba(239,68,68,0.2)" stroke="rgba(239,68,68,0.3)" stroke-width="1"/>
+              <rect x="15" y="45" width="50" height="18" rx="2" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+              <line x1="8" y1="15" x2="72" y2="70" stroke="rgba(239,68,68,0.2)" stroke-width="1"/>
+            </svg>
+          </div>
+          <span class="room-badge badge-booked">✕ Fully Booked</span>
+        </div>
+        <div class="room-body">
+          <div class="room-type">Bedsitter — Premium Unit</div>
+          <div class="room-name">Deluxe Bedsitter</div>
+          <div class="room-desc">Our most popular unit — currently fully occupied. Join our waitlist and be notified when it becomes available.</div>
+          <div class="room-amenities">
+            <span class="amenity-tag">🍳 Kitchenette</span>
+            <span class="amenity-tag">🚿 Private Bath</span>
+            <span class="amenity-tag">🪟 Balcony View</span>
+            <span class="amenity-tag">📶 Fiber WiFi</span>
+          </div>
+          <div class="room-footer">
+            <div class="room-price">
+              <div class="price-amount">KSh 7,500</div>
+              <div class="price-period">per semester</div>
+            </div>
+            <button class="btn-book" style="background:var(--glass-bg);color:var(--text-secondary);cursor:not-allowed;box-shadow:none">Waitlist</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ VIRTUAL TOUR ══════════════════════════ -->
+<section id="tour">
+  <div class="container">
+    <div class="section-header" style="text-align:center;max-width:600px;margin:0 auto 3rem">
+      <div class="section-label" style="justify-content:center">Virtual Tour</div>
+      <h2 class="section-title reveal">Explore the <em>Hostel</em></h2>
+      <p class="section-desc reveal" style="transition-delay:.1s;margin:0 auto">Walk through Poly Annex Hostels from wherever you are.</p>
+    </div>
+    <div class="tour-wrap reveal">
+      <div class="tour-scene">
+        <div class="tour-360-icon">🏠</div>
+        <h3 style="font-family:var(--font-display);font-size:1.8rem;font-weight:300;margin-bottom:.5rem" id="tourRoomName">Main Lobby</h3>
+        <p style="color:var(--text-secondary);font-size:.88rem;margin-bottom:1.5rem">Welcome to Poly Annex — modern, secure and affordable student living.</p>
+        <div class="tour-controls">
+          <button class="tour-room-btn active" onclick="setTourRoom(this,'Main Lobby','Welcome to Poly Annex — modern, secure and affordable student living.')">🚪 Lobby</button>
+          <button class="tour-room-btn" onclick="setTourRoom(this,'Double Room','Spacious double rooms with study desks, wardrobes and great WiFi.')">🛏 Double Room</button>
+          <button class="tour-room-btn" onclick="setTourRoom(this,'Bedsitter Suite','Private self-contained unit with kitchenette and en-suite bathroom.')">🏡 Bedsitter</button>
+          <button class="tour-room-btn" onclick="setTourRoom(this,'Common Area','A social space where students relax, study, and connect.')">☕ Common Area</button>
+          <button class="tour-room-btn" onclick="setTourRoom(this,'Security Desk','24/7 manned security ensures your safety around the clock.')">🔐 Security</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ BOOKING FORM ══════════════════════════ -->
+<section id="booking">
+  <div class="container">
+    <div class="booking-layout">
+      <div class="booking-info-card reveal-left">
+        <div class="section-label">Online Booking</div>
+        <h2 class="section-title" style="font-size:1.9rem">Reserve Your <em>Room</em></h2>
+        <p style="font-size:.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:1.5rem">Fill in your details and we'll confirm your reservation within 24 hours. Secure, simple, fast.</p>
+
+        <div class="booking-steps">
+          <div class="step">
+            <div class="step-num active">1</div>
+            <div class="step-info">
+              <h4>Fill Your Details</h4>
+              <p>Enter your personal information and preferred room type.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num pending">2</div>
+            <div class="step-info">
+              <h4>Select Move-in Date</h4>
+              <p>Choose your preferred move-in date and we'll check availability.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num pending">3</div>
+            <div class="step-info">
+              <h4>Confirm &amp; Pay</h4>
+              <p>Secure your room with a booking deposit via M-Pesa or card.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num pending">4</div>
+            <div class="step-info">
+              <h4>Move In!</h4>
+              <p>Receive your confirmation email and get ready to move in.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;padding:1.25rem;border-radius:14px;background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2)">
+          <div style="font-size:.78rem;color:var(--gold);font-weight:700;letter-spacing:.06em;margin-bottom:.5rem">📞 QUICK CONTACT</div>
+          <a href="tel:0727791217" style="font-size:1.2rem;font-weight:600;color:var(--text-primary);display:block;margin-bottom:.25rem">0727 791 217</a>
+          <div style="font-size:.8rem;color:var(--text-secondary)">Mon–Sat, 8am–6pm</div>
+        </div>
+      </div>
+
+      <div class="booking-form-wrap reveal-right">
+        <h3>Booking Request</h3>
+        <p>All fields marked with * are required</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="bName" placeholder="Your full name" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="bPhone" placeholder="+254 700 000 000" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="bEmail" placeholder="your@email.com" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Room Type *</label>
+            <select id="bRoom">
+              <option value="">Select Room Type</option>
+              <option>Double Room (KSh 10,000/month)</option>
+              <option>Bedsitter (KSh 7,500/semester)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Move-in Date *</label>
+            <input type="date" id="bDate" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Additional Notes</label>
+          <textarea id="bNotes" placeholder="Any special requirements or questions..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitBooking()">
+          🚀 Submit Booking Request
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ PAYMENT ══════════════════════════ -->
+<section id="payment">
+  <div class="container">
+    <div class="payment-layout">
+      <div class="reveal-left">
+        <div class="section-label">Payments</div>
+        <h2 class="section-title">Pay <em>Securely,</em><br>Pay Easily</h2>
+        <p class="section-desc">We support multiple payment methods to make your experience seamless. All transactions are encrypted and secure.</p>
+
+        <div class="payment-methods">
+          <div class="payment-card payment-primary selected" onclick="selectPayment(this)">
+            <div class="payment-icon">📱</div>
+            <div class="payment-name">M-Pesa</div>
+            <div class="payment-desc">Primary · Instant & reliable</div>
+          </div>
+          <div class="payment-card" onclick="selectPayment(this)">
+            <div class="payment-icon">💳</div>
+            <div class="payment-name">Debit Card</div>
+            <div class="payment-desc">Visa / Mastercard</div>
+          </div>
+          <div class="payment-card" onclick="selectPayment(this)">
+            <div class="payment-icon">🏦</div>
+            <div class="payment-name">Credit Card</div>
+            <div class="payment-desc">All major cards accepted</div>
+          </div>
+        </div>
+
+        <div class="secure-badges">
+          <div class="secure-badge">🔐 256-bit Encrypted</div>
+          <div class="secure-badge">✅ PCI Compliant</div>
+          <div class="secure-badge">🛡 Fraud Protected</div>
+        </div>
+      </div>
+
+      <div class="payment-visual reveal-right">
+        <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:400;margin-bottom:1.75rem">Payment Flow</h3>
+        <div class="payment-flow">
+          <div class="flow-step">
+            <div class="flow-icon">🏠</div>
+            <div class="flow-text">
+              <h5>Select Your Room</h5>
+              <p>Browse and pick the perfect room for you</p>
+            </div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="flow-icon">📝</div>
+            <div class="flow-text">
+              <h5>Fill Booking Form</h5>
+              <p>Enter personal details and move-in date</p>
+            </div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="flow-icon">📱</div>
+            <div class="flow-text">
+              <h5>Pay via M-Pesa</h5>
+              <p>Receive STK push on your phone instantly</p>
+            </div>
+          </div>
+          <div class="flow-connector"></div>
+          <div class="flow-step">
+            <div class="flow-icon">✅</div>
+            <div class="flow-text">
+              <h5>Booking Confirmed</h5>
+              <p>Get confirmation via SMS and email</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;padding:1.25rem;border-radius:14px;background:rgba(30,111,255,.1);border:1px solid rgba(30,111,255,.2);text-align:center">
+          <div style="font-size:.78rem;color:var(--electric);font-weight:700;letter-spacing:.06em;margin-bottom:.25rem">M-PESA TILL NUMBER</div>
+          <div style="font-size:2rem;font-weight:700;font-family:var(--font-ui);color:var(--text-primary)">1234567</div>
+          <div style="font-size:.8rem;color:var(--text-secondary)">Poly Annex Hostels</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ STUDENT PORTAL ══════════════════════════ -->
+<section id="portal">
+  <div class="container">
+    <div class="section-header" style="text-align:center;max-width:600px;margin:0 auto 3rem">
+      <div class="section-label" style="justify-content:center">Student Portal</div>
+      <h2 class="section-title reveal">Your Personal <em>Dashboard</em></h2>
+      <p class="section-desc reveal" style="transition-delay:.1s;margin:0 auto">Manage your stay, pay rent, submit requests, and upload documents — all in one place.</p>
+    </div>
+
+    <div id="portalLogin" style="max-width:440px;margin:0 auto;padding:3rem;border-radius:24px;background:var(--glass-bg);border:1px solid var(--glass-border)">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div style="font-size:3rem;margin-bottom:.75rem">🎓</div>
+        <h3 style="font-family:var(--font-display);font-size:1.7rem;font-weight:400">Student Login</h3>
+        <p style="font-size:.85rem;color:var(--text-secondary);margin-top:.5rem">Access your personal dashboard</p>
+      </div>
+      <div class="form-group">
+        <label>Student Email</label>
+        <input type="email" id="pEmail" placeholder="student@university.ac.ke" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="pPass" placeholder="••••••••" />
+      </div>
+      <button class="btn-submit" onclick="portalLogin()" style="margin-bottom:1rem">Login to Portal</button>
+      <p style="text-align:center;font-size:.8rem;color:var(--text-secondary)">Demo: use any email + password</p>
+    </div>
+
+    <div id="portalDash" class="portal-layout" style="display:none">
+      <div class="portal-sidebar">
+        <div class="portal-user">
+          <div class="user-avatar">JS</div>
+          <div class="user-name">Jane Simiyu</div>
+          <div class="user-room">Double Room · Unit A</div>
+        </div>
+        <div class="sidebar-nav">
+          <div class="sidebar-link active" onclick="switchPortalTab('overview',this)"><span class="icon">📊</span> Overview</div>
+          <div class="sidebar-link" onclick="switchPortalTab('booking',this)"><span class="icon">🏠</span> My Booking</div>
+          <div class="sidebar-link" onclick="switchPortalTab('payments',this)"><span class="icon">💰</span> Payments</div>
+          <div class="sidebar-link" onclick="switchPortalTab('documents',this)"><span class="icon">📄</span> Documents</div>
+          <div class="sidebar-link" onclick="switchPortalTab('maintenance',this)"><span class="icon">🔧</span> Maintenance</div>
+          <div class="sidebar-link" style="margin-top:1rem;border-top:1px solid var(--glass-border);padding-top:1rem" onclick="portalLogout()"><span class="icon">👋</span> Sign Out</div>
+        </div>
+      </div>
+
+      <div class="portal-content">
+        <!-- Overview Tab -->
+        <div id="tab-overview" class="active">
+          <div class="portal-panel-title">Welcome back, Jane 👋</div>
+          <div class="portal-card-grid">
+            <div class="portal-stat-card">
+              <div class="label">Room Status</div>
+              <div class="value green">Active</div>
+            </div>
+            <div class="portal-stat-card">
+              <div class="label">Current Room</div>
+              <div class="value blue" style="font-size:1rem">Double A</div>
+            </div>
+            <div class="portal-stat-card">
+              <div class="label">Balance Due</div>
+              <div class="value gold">KSh 0</div>
+            </div>
+            <div class="portal-stat-card">
+              <div class="label">Lease Ends</div>
+              <div class="value" style="font-size:1rem;color:var(--text-primary)">Dec 2025</div>
+            </div>
+          </div>
+          <div style="padding:1.5rem;border-radius:20px;background:var(--glass-bg);border:1px solid var(--glass-border)">
+            <h4 style="font-weight:600;margin-bottom:1.25rem;font-size:.9rem;letter-spacing:.04em">RECENT ACTIVITY</h4>
+            <div class="info-row"><span class="info-key">Rent Paid</span><span class="info-val" style="color:#22c55e">✅ KSh 10,000 — Nov 2025</span></div>
+            <div class="info-row"><span class="info-key">Maintenance Request</span><span class="info-val">WiFi issue — Resolved ✓</span></div>
+            <div class="info-row"><span class="info-key">Document Uploaded</span><span class="info-val">Student ID — Verified ✓</span></div>
+            <div class="info-row"><span class="info-key">Next Rent Due</span><span class="info-val" style="color:var(--gold)">Dec 1, 2025</span></div>
+          </div>
+        </div>
+
+        <!-- Booking Tab -->
+        <div id="tab-booking">
+          <div class="portal-panel-title">My Booking Details</div>
+          <div style="padding:2rem;border-radius:20px;background:var(--glass-bg);border:1px solid var(--glass-border)">
+            <div class="info-row"><span class="info-key">Room Type</span><span class="info-val">Double Room — Unit A</span></div>
+            <div class="info-row"><span class="info-key">Move-in Date</span><span class="info-val">September 1, 2025</span></div>
+            <div class="info-row"><span class="info-key">Lease Duration</span><span class="info-val">12 Months</span></div>
+            <div class="info-row"><span class="info-key">Monthly Rent</span><span class="info-val">KSh 10,000</span></div>
+            <div class="info-row"><span class="info-key">Deposit Paid</span><span class="info-val" style="color:#22c55e">KSh 10,000 ✅</span></div>
+            <div class="info-row"><span class="info-key">Status</span><span class="info-val" style="color:#22c55e">● Active</span></div>
+          </div>
+        </div>
+
+        <!-- Payments Tab -->
+        <div id="tab-payments">
+          <div class="portal-panel-title">Payment History</div>
+          <div class="form-group">
+            <label>Pay Rent via M-Pesa</label>
+            <input type="text" placeholder="Enter M-Pesa number e.g. 07XXXXXXXX" id="mpesaNumber" />
+          </div>
+          <button class="btn-submit" style="margin-bottom:2rem" onclick="payRent()">📱 Send M-Pesa STK Push</button>
+          <div style="padding:1.5rem;border-radius:20px;background:var(--glass-bg);border:1px solid var(--glass-border)">
+            <h4 style="font-weight:600;margin-bottom:1.25rem;font-size:.9rem">PAYMENT HISTORY</h4>
+            <div class="info-row"><span class="info-key">Nov 2025</span><span class="info-val" style="color:#22c55e">KSh 10,000 — Paid ✅</span></div>
+            <div class="info-row"><span class="info-key">Oct 2025</span><span class="info-val" style="color:#22c55e">KSh 10,000 — Paid ✅</span></div>
+            <div class="info-row"><span class="info-key">Sep 2025</span><span class="info-val" style="color:#22c55e">KSh 10,000 — Paid ✅</span></div>
+            <div class="info-row"><span class="info-key">Deposit</span><span class="info-val" style="color:#22c55e">KSh 10,000 — Paid ✅</span></div>
+          </div>
+        </div>
+
+        <!-- Documents Tab -->
+        <div id="tab-documents">
+          <div class="portal-panel-title">My Documents</div>
+          <div class="upload-zone" onclick="uploadDoc()">
+            <div class="upload-icon">📎</div>
+            <div class="upload-text">Click to upload document<br><strong>National ID · Student Card · Admission Letter</strong></div>
+            <p style="font-size:.72rem;color:var(--grey-600);margin-top:.75rem">PDF, JPG or PNG — max 10MB</p>
+          </div>
+          <div class="doc-list">
+            <div class="doc-item">
+              <div class="doc-icon">🪪</div>
+              <div class="doc-name">National ID</div>
+              <span class="doc-status doc-verified">Verified ✓</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon">🎓</div>
+              <div class="doc-name">Student Card — Polytechnic</div>
+              <span class="doc-status doc-verified">Verified ✓</span>
+            </div>
+            <div class="doc-item">
+              <div class="doc-icon">📋</div>
+              <div class="doc-name">Admission Letter 2025</div>
+              <span class="doc-status doc-pending">Under Review</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maintenance Tab -->
+        <div id="tab-maintenance">
+          <div class="portal-panel-title">Submit Maintenance Request</div>
+          <div class="maintenance-form">
+            <label style="font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)">Issue Type</label>
+            <div class="issue-chips">
+              <div class="issue-chip" onclick="selectIssue(this)">💡 Broken Lights</div>
+              <div class="issue-chip" onclick="selectIssue(this)">🚰 Plumbing</div>
+              <div class="issue-chip" onclick="selectIssue(this)">📶 WiFi Issues</div>
+              <div class="issue-chip" onclick="selectIssue(this)">🔒 Lock / Door</div>
+              <div class="issue-chip" onclick="selectIssue(this)">❄ AC / Fan</div>
+              <div class="issue-chip" onclick="selectIssue(this)">🧹 Cleaning</div>
+              <div class="issue-chip" onclick="selectIssue(this)">⚡ Electricity</div>
+              <div class="issue-chip" onclick="selectIssue(this)">📦 Other</div>
+            </div>
+            <div class="form-group">
+              <label>Describe the issue</label>
+              <textarea placeholder="Please describe the maintenance issue in detail..." id="maintenanceDesc"></textarea>
+            </div>
+            <button class="btn-submit" onclick="submitMaintenance()">🔧 Submit Request</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ ANNOUNCEMENTS ══════════════════════════ -->
+<section id="announcements">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Notice Board</div>
+      <h2 class="section-title reveal">Hostel <em>Announcements</em></h2>
+    </div>
+
+    <div class="announcements-grid">
+      <div class="announcement-card ann-urgent reveal">
+        <div class="ann-category">🚨 Urgent Notice</div>
+        <div class="ann-title">Water Supply Interruption</div>
+        <div class="ann-body">Scheduled water maintenance on Dec 3rd from 8am–2pm. Please store water in advance. We apologize for the inconvenience.</div>
+        <div class="ann-meta">📅 <span>Dec 1, 2025</span> · Management</div>
+      </div>
+
+      <div class="announcement-card ann-info reveal" style="transition-delay:.1s">
+        <div class="ann-category">📢 Information</div>
+        <div class="ann-title">New WiFi Upgrade Complete</div>
+        <div class="ann-body">We've upgraded to fiber internet — now supporting 100Mbps speeds across all floors. Connect to POLY-ANNEX-FIBER using your room password.</div>
+        <div class="ann-meta">📅 <span>Nov 28, 2025</span> · IT Team</div>
+      </div>
+
+      <div class="announcement-card ann-event reveal" style="transition-delay:.2s">
+        <div class="ann-category">🎉 Event</div>
+        <div class="ann-title">End of Semester Gathering</div>
+        <div class="ann-body">All students are invited to our end-of-semester social in the common room. Dec 12th at 4pm. Food and refreshments provided. RSVP at reception.</div>
+        <div class="ann-meta">📅 <span>Nov 25, 2025</span> · Events Team</div>
+      </div>
+
+      <div class="announcement-card ann-info reveal" style="transition-delay:.3s">
+        <div class="ann-category">🔐 Security</div>
+        <div class="ann-title">Gate Security Hours Update</div>
+        <div class="ann-body">Student access hours are 5am–11pm daily. Visitors must sign in at the gate. Late entry requests require 24-hour advance notice to management.</div>
+        <div class="ann-meta">📅 <span>Nov 20, 2025</span> · Security</div>
+      </div>
+
+      <div class="announcement-card ann-event reveal" style="transition-delay:.4s">
+        <div class="ann-category">📝 Reminder</div>
+        <div class="ann-title">December Rent Deadline</div>
+        <div class="ann-body">December rent is due by December 5th. Early payments via M-Pesa are appreciated. Kindly reach out to management for any payment plans.</div>
+        <div class="ann-meta">📅 <span>Nov 18, 2025</span> · Finance</div>
+      </div>
+
+      <div class="announcement-card ann-info reveal" style="transition-delay:.5s">
+        <div class="ann-category">🏠 Rooms</div>
+        <div class="ann-title">New Bedsitter Units Available</div>
+        <div class="ann-body">Two new self-contained bedsitter units are now available for booking from January 2026. First come, first served — contact management to reserve.</div>
+        <div class="ann-meta">📅 <span>Nov 15, 2025</span> · Management</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ REVIEWS ══════════════════════════ -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-layout">
+      <div class="reveal-left">
+        <div class="section-label">Student Reviews</div>
+        <h2 class="section-title">What Students <em>Say</em></h2>
+        <div class="overall-rating">
+          <div class="rating-big">4.8</div>
+          <div class="stars-row">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+            <span class="star">★</span><span class="star">★</span>
+          </div>
+          <div class="rating-count">Based on 124 reviews</div>
+          <div class="rating-bars">
+            <div class="rating-bar-item">
+              <span class="bar-label">Security</span>
+              <div class="bar-track"><div class="bar-fill" style="width:0%" data-width="96%"></div></div>
+              <span class="bar-pct">96%</span>
+            </div>
+            <div class="rating-bar-item">
+              <span class="bar-label">Cleanliness</span>
+              <div class="bar-track"><div class="bar-fill" style="width:0%" data-width="92%"></div></div>
+              <span class="bar-pct">92%</span>
+            </div>
+            <div class="rating-bar-item">
+              <span class="bar-label">Internet</span>
+              <div class="bar-track"><div class="bar-fill" style="width:0%" data-width="88%"></div></div>
+              <span class="bar-pct">88%</span>
+            </div>
+            <div class="rating-bar-item">
+              <span class="bar-label">Comfort</span>
+              <div class="bar-track"><div class="bar-fill" style="width:0%" data-width="94%"></div></div>
+              <span class="bar-pct">94%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="reviews-grid reveal-right">
+          <div class="review-card">
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:linear-gradient(135deg,#1e6fff,#1244bb)">BW</div>
+              <div>
+                <div class="reviewer-name">Brian Wanjiku</div>
+                <div class="reviewer-room">Double Room · 2024</div>
+              </div>
+            </div>
+            <div class="review-stars">
+              <span class="review-star">★</span><span class="review-star">★</span>
+              <span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span>
+            </div>
+            <div class="review-text">"Best hostel near the polytechnic. The security is top-notch and the WiFi is actually fast enough to stream lectures. Management responds quickly to any issues."</div>
+            <div class="review-date">November 2025</div>
+          </div>
+
+          <div class="review-card">
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:linear-gradient(135deg,#c9a84c,#a06820)">AO</div>
+              <div>
+                <div class="reviewer-name">Aisha Otieno</div>
+                <div class="reviewer-room">Bedsitter · 2023–2024</div>
+              </div>
+            </div>
+            <div class="review-stars">
+              <span class="review-star">★</span><span class="review-star">★</span>
+              <span class="review-star">★</span><span class="review-star">★</span><span class="review-star">★</span>
+            </div>
+            <div class="review-text">"I loved having my own private space. The bedsitter is compact but well designed. The kitchenette was a lifesaver during exam weeks. Very clean and quiet."</div>
+            <div class="review-date">October 2025</div>
+          </div>
+
+          <div class="review-card">
+            <div class="reviewer">
+              <div class="reviewer-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a)">KM</div>
+              <div>
+                <div class="reviewer-name">Kevin Mutua</div>
+                <div class="reviewer-room">Double Room · 2025</div>
+              </div>
+            </div>
+            <div class="review-stars">
+              <span class="review-star">★</span><span class="review-star">★</span>
+              <span class="review-star">★</span><span class="review-star">★</span>
+              <span class="review-star" style="color:var(--grey-600)">★</span>
+            </div>
+            <div class="review-text">"Great value for the price. Maintenance team sorted my broken lock within a day of reporting. The community of students here is really positive and supportive."</div>
+            <div class="review-date">September 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ LOCATION ══════════════════════════ -->
+<section id="location">
+  <div class="container">
+    <div class="location-layout">
+      <div class="reveal-left">
+        <div class="section-label">Find Us</div>
+        <h2 class="section-title">Visit <em>Poly Annex</em></h2>
+        <p class="section-desc" style="margin-bottom:2rem">Located in the heart of Polyview Estate, Kisumu — just minutes from campus.</p>
+
+        <div class="location-info">
+          <div class="location-detail">
+            <div class="detail-icon">📍</div>
+            <div class="detail-text">
+              <h4>Address</h4>
+              <p>Poly Annex Hostels<br>Polyview Drive, Polyview Estate<br>Kisumu, Kenya</p>
+            </div>
+          </div>
+          <div class="location-detail">
+            <div class="detail-icon">🗺</div>
+            <div class="detail-text">
+              <h4>Google Maps Code</h4>
+              <p>WQ29+9H Kisumu<br>Use this code in Google Maps for precise directions</p>
+            </div>
+          </div>
+          <div class="location-detail">
+            <div class="detail-icon">📞</div>
+            <div class="detail-text">
+              <h4>Phone</h4>
+              <p>0727 791 217<br>Monday – Saturday, 8am – 6pm</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-buttons" style="margin-top:1.5rem">
+          <a href="tel:0727791217" class="btn-call">📞 Call Now</a>
+          <a href="https://wa.me/254727791217" target="_blank" class="btn-whatsapp">💬 WhatsApp</a>
+        </div>
+        <button class="btn-directions" style="margin-top:1rem" onclick="openMaps()">
+          🗺 Get Directions
+        </button>
+      </div>
+
+      <div class="reveal-right">
+        <div class="map-wrap">
+          <div class="map-placeholder-text">
+            <div style="font-size:4rem;margin-bottom:1rem">🗺</div>
+            <h3>Poly Annex Hostels</h3>
+            <p>Polyview Drive, Polyview Estate<br>Kisumu · Code: WQ29+9H</p>
+            <button class="btn-directions" onclick="openMaps()">🗺 Open in Google Maps</button>
+          </div>
+          <!-- Real embed would go here: -->
+          <!-- <iframe src="https://maps.google.com/maps?q=WQ29+9H+Kisumu&output=embed" frameborder="0" style="width:100%;height:100%;border:0" allowfullscreen></iframe> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ ADMIN ══════════════════════════ -->
+<section id="admin" style="background:var(--navy)">
+  <div class="container">
+    <div class="section-header" style="text-align:center;max-width:600px;margin:0 auto 3rem">
+      <div class="section-label" style="justify-content:center">Admin</div>
+      <h2 class="section-title reveal">Management <em>Dashboard</em></h2>
+    </div>
+
+    <div id="adminLogin" class="admin-login">
+      <div class="admin-icon">🔐</div>
+      <h3 style="font-family:var(--font-display);font-size:1.7rem;font-weight:400;margin-bottom:.5rem">Admin Access</h3>
+      <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:2rem">Restricted to hostel management only</p>
+      <div class="form-group">
+        <label>Admin Username</label>
+        <input type="text" id="aUser" placeholder="admin" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="aPass" placeholder="••••••••" />
+      </div>
+      <button class="btn-submit" onclick="adminLogin()">Access Dashboard</button>
+      <p style="font-size:.75rem;color:var(--grey-600);margin-top:1rem">Demo: admin / admin</p>
+    </div>
+
+    <div id="adminPanel" class="admin-panel">
+      <div class="admin-grid">
+        <div class="admin-stat"><div class="num">24</div><div class="lbl">Total Rooms</div></div>
+        <div class="admin-stat"><div class="num" style="color:#22c55e">18</div><div class="lbl">Occupied</div></div>
+        <div class="admin-stat"><div class="num" style="color:var(--gold)">6</div><div class="lbl">Available</div></div>
+        <div class="admin-stat"><div class="num">KSh 180K</div><div class="lbl">Monthly Revenue</div></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('bookings',this)">📋 Bookings</button>
+        <button class="admin-tab" onclick="switchAdminTab('payments',this)">💰 Payments</button>
+        <button class="admin-tab" onclick="switchAdminTab('maintenance',this)">🔧 Maintenance</button>
+        <button class="admin-tab" onclick="switchAdminTab('students',this)">🎓 Students</button>
+        <button class="admin-tab" onclick="switchAdminTab('announcements',this)">📢 Announcements</button>
+      </div>
+
+      <div id="atab-bookings">
+        <table class="data-table">
+          <thead>
+            <tr><th>Student</th><th>Room</th><th>Move-in</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Jane Simiyu</td><td>Double A</td><td>Sep 1, 2025</td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Active</span></td><td><button class="btn-book" style="padding:.35rem .9rem;font-size:.75rem">View</button></td></tr>
+            <tr><td>Brian Wanjiku</td><td>Double B</td><td>Sep 1, 2025</td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Active</span></td><td><button class="btn-book" style="padding:.35rem .9rem;font-size:.75rem">View</button></td></tr>
+            <tr><td>Aisha Otieno</td><td>Bedsitter A</td><td>Oct 1, 2025</td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Active</span></td><td><button class="btn-book" style="padding:.35rem .9rem;font-size:.75rem">View</button></td></tr>
+            <tr><td>Kevin Mutua</td><td>Bedsitter B</td><td>Nov 1, 2025</td><td><span class="status-pill" style="background:rgba(245,158,11,.15);color:#f59e0b">Pending</span></td><td><button class="btn-book" style="padding:.35rem .9rem;font-size:.75rem">Approve</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="atab-payments" style="display:none">
+        <table class="data-table">
+          <thead><tr><th>Student</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Jane Simiyu</td><td>KSh 10,000</td><td>M-Pesa</td><td>Nov 1, 2025</td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Paid</span></td></tr>
+            <tr><td>Brian Wanjiku</td><td>KSh 10,000</td><td>M-Pesa</td><td>Nov 2, 2025</td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Paid</span></td></tr>
+            <tr><td>Aisha Otieno</td><td>KSh 7,500</td><td>Card</td><td>Oct 30, 2025</td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Paid</span></td></tr>
+            <tr><td>Kevin Mutua</td><td>KSh 10,000</td><td>M-Pesa</td><td>Dec 1, 2025</td><td><span class="status-pill" style="background:rgba(245,158,11,.15);color:#f59e0b">Pending</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="atab-maintenance" style="display:none">
+        <table class="data-table">
+          <thead><tr><th>Student</th><th>Room</th><th>Issue</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Jane Simiyu</td><td>Double A</td><td>WiFi Issues</td><td>Nov 20, 2025</td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Resolved</span></td></tr>
+            <tr><td>Brian Wanjiku</td><td>Double B</td><td>Broken Lights</td><td>Nov 22, 2025</td><td><span class="status-pill" style="background:rgba(245,158,11,.15);color:#f59e0b">In Progress</span></td></tr>
+            <tr><td>Aisha Otieno</td><td>Bedsitter A</td><td>Plumbing</td><td>Nov 25, 2025</td><td><span class="status-pill" style="background:rgba(239,68,68,.15);color:#ef4444">Open</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="atab-students" style="display:none">
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Room</th><th>Docs</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Jane Simiyu</td><td>jane@uni.ac.ke</td><td>Double A</td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Complete</span></td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Active</span></td></tr>
+            <tr><td>Brian Wanjiku</td><td>brian@uni.ac.ke</td><td>Double B</td><td><span class="status-pill" style="background:rgba(245,158,11,.15);color:#f59e0b">Partial</span></td><td><span class="status-pill" style="background:rgba(34,197,94,.15);color:#22c55e">Active</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="atab-announcements" style="display:none">
+        <div class="booking-form-wrap" style="max-width:600px">
+          <h3 style="margin-bottom:1rem;font-size:1.4rem">Post Announcement</h3>
+          <div class="form-group">
+            <label>Category</label>
+            <select><option>Urgent</option><option>Information</option><option>Event</option><option>Security</option></select>
+          </div>
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" placeholder="Announcement title" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Write your announcement here..."></textarea>
+          </div>
+          <button class="btn-submit" onclick="showToast('Announcement posted successfully!')">📢 Post Announcement</button>
+        </div>
+      </div>
+
+      <div style="text-align:right;margin-top:2rem">
+        <button class="btn-secondary" onclick="adminLogout()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand" style="margin-bottom:1rem">
+          <div class="nav-logo-mark">PA</div>
+          <div>
+            <div class="nav-brand-text">Poly Annex Hostels</div>
+            <div class="nav-brand-sub">KISUMU, KENYA</div>
+          </div>
+        </div>
+        <p>Modern, secure and affordable student accommodation located in Polyview Estate, Kisumu. A home away from home.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/254727791217" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+          <a href="tel:0727791217" class="social-btn" title="Call">📞</a>
+          <a href="#" class="social-btn" title="Facebook">📘</a>
+          <a href="#" class="social-btn" title="Instagram">📸</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Accommodation</h4>
+        <ul>
+          <li><a href="#rooms">Double Rooms</a></li>
+          <li><a href="#rooms">Bedsitters</a></li>
+          <li><a href="#rooms">Availability</a></li>
+          <li><a href="#booking">Book Online</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Students</h4>
+        <ul>
+          <li><a href="#portal">Student Portal</a></li>
+          <li><a href="#payment">Payments</a></li>
+          <li><a href="#portal">Maintenance</a></li>
+          <li><a href="#announcements">Notice Board</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0727791217">0727 791 217</a></li>
+          <li><a href="https://wa.me/254727791217">WhatsApp Us</a></li>
+          <li><a href="#location">Find Us</a></li>
+          <li><a href="#location">Directions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Poly Annex Hostels, Kisumu. All rights reserved.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════ AI CHATBOT ══════════════════════════ -->
+<div class="chatbot-bubble" onclick="toggleChat()" title="Chat with AI Assistant">🤖</div>
+<div class="chatbot-window" id="chatWindow">
+  <div class="chatbot-header">
+    <div class="chatbot-agent">
+      <div class="agent-avatar">🤖</div>
+      <div>
+        <div class="agent-name">Annex AI Assistant</div>
+        <div class="agent-status">● Online</div>
+      </div>
+    </div>
+    <span class="chatbot-close" onclick="toggleChat()">✕</span>
+  </div>
+  <div class="chatbot-messages" id="chatMessages">
+    <div class="chat-msg bot">Hello! 👋 Welcome to Poly Annex Hostels. I can help you with room availability, pricing, booking, and more. What would you like to know?</div>
+    <div class="chat-msg bot">Try asking: <em>"What rooms are available?"</em> or <em>"How do I book?"</em></div>
+  </div>
+  <div class="chatbot-input-area">
+    <input class="chatbot-input" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()" />
+    <button class="chatbot-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════ MODAL ══════════════════════════ -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-icon" id="modalIcon">✅</div>
+    <div class="modal-title" id="modalTitle">Booking Submitted!</div>
+    <div class="modal-desc" id="modalDesc">Your booking request has been received. We'll contact you within 24 hours to confirm your room.</div>
+    <div class="modal-summary" id="modalSummary"></div>
+    <button class="btn-primary" style="width:100%;justify-content:center" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════ TOAST ══════════════════════════ -->
+<div id="toast" style="
+  position:fixed;bottom:7rem;left:50%;transform:translateX(-50%) translateY(20px);z-index:3000;
+  background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;
+  padding:.85rem 2rem;border-radius:50px;font-size:.88rem;font-weight:600;
+  box-shadow:0 8px 32px rgba(34,197,94,.4);
+  opacity:0;transition:all .4s var(--transition);pointer-events:none;white-space:nowrap;
+">✅ Action completed!</div>
+
+<!-- ══════════════════════════ JAVASCRIPT ══════════════════════════ -->
+<script>
+// ══ Loading Screen ══
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading').classList.add('hidden');
+  }, 2000);
+});
+
+// ══ Navbar Scroll Effect ══
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 60) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+});
+
+// ══ Scroll Reveal ══
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Animate bars
+      if (e.target.querySelector) {
+        e.target.querySelectorAll('.bar-fill').forEach(b => {
+          b.style.width = b.dataset.width;
+        });
+      }
+      // Animate counters
+      e.target.querySelectorAll && e.target.querySelectorAll('.count').forEach(el => {
+        animateCount(el);
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+// Also observe bar fills on parent visible
+document.querySelectorAll('.overall-rating').forEach(el => {
+  const obs2 = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.bar-fill').forEach(b => {
+          b.style.width = b.dataset.width;
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  obs2.observe(el);
+});
+
+// ══ Counter Animation ══
+function animateCount(el) {
+  const target = parseInt(el.dataset.target);
+  let current = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { el.textContent = target; clearInterval(timer); }
+    else el.textContent = Math.floor(current);
+  }, 25);
+}
+
+// Observe counters
+document.querySelectorAll('.count').forEach(el => {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); obs.unobserve(e.target); }});
+  }, { threshold: 0.5 });
+  obs.observe(el);
+});
+
+// Hero stat counters
+document.querySelectorAll('[data-count]').forEach(el => {
+  const target = parseInt(el.dataset.count);
+  setTimeout(() => {
+    let c = 0; const step = target / 50;
+    const t = setInterval(() => {
+      c += step;
+      if (c >= target) { el.textContent = target; clearInterval(t); }
+      else el.textContent = Math.floor(c);
+    }, 30);
+  }, 1500);
+});
+
+// ══ Theme Toggle ══
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.querySelector('.theme-toggle').textContent = isDark ? '🌙' : '☀️';
+}
+
+// ══ Mobile Menu ══
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ══ Scroll to Section ══
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// ══ Room Filters ══
+function filterRooms(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.room-card').forEach(card => {
+    if (type === 'all') { card.style.display = ''; return; }
+    const t = card.dataset.type; const a = card.dataset.avail;
+    if (type === t || type === a) card.style.display = '';
+    else card.style.display = 'none';
+  });
+}
+
+// ══ Check Availability ══
+function checkAvailability() {
+  const room = document.getElementById('sroomType').value;
+  const date = document.getElementById('smoveDate').value;
+  if (!date) { showToast('Please select a move-in date!'); return; }
+  showToast(`Checking availability for ${room || 'all rooms'}... ✓ Rooms Available!`);
+  document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ══ Open Booking Form ══
+function openBookingForm(roomType) {
+  document.getElementById('bRoom').value = roomType === 'Double Room'
+    ? 'Double Room (KSh 10,000/month)'
+    : 'Bedsitter (KSh 7,500/semester)';
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ══ Submit Booking ══
+function submitBooking() {
+  const name = document.getElementById('bName').value.trim();
+  const phone = document.getElementById('bPhone').value.trim();
+  const email = document.getElementById('bEmail').value.trim();
+  const room = document.getElementById('bRoom').value;
+  const date = document.getElementById('bDate').value;
+
+  if (!name || !phone || !email || !room || !date) {
+    showToast('⚠️ Please fill all required fields!');
+    return;
+  }
+
+  const summary = `
+    <div class="summary-row"><span class="summary-key">Name</span><span class="summary-val">${name}</span></div>
+    <div class="summary-row"><span class="summary-key">Phone</span><span class="summary-val">${phone}</span></div>
+    <div class="summary-row"><span class="summary-key">Email</span><span class="summary-val">${email}</span></div>
+    <div class="summary-row"><span class="summary-key">Room Type</span><span class="summary-val">${room}</span></div>
+    <div class="summary-row"><span class="summary-key">Move-in Date</span><span class="summary-val">${date}</span></div>
+    <div class="summary-row"><span class="summary-key">Status</span><span class="summary-val" style="color:#22c55e">Pending Confirmation</span></div>
+  `;
+
+  document.getElementById('modalIcon').textContent = '🎉';
+  document.getElementById('modalTitle').textContent = 'Booking Request Sent!';
+  document.getElementById('modalDesc').textContent = `Thank you, ${name}! Your booking request has been received. Our team will contact you at ${phone} within 24 hours to confirm your room.`;
+  document.getElementById('modalSummary').innerHTML = summary;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+  }
+}
+
+// ══ Payment ══
+function selectPayment(el) {
+  document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ══ Portal Login ══
+function portalLogin() {
+  const email = document.getElementById('pEmail').value;
+  const pass = document.getElementById('pPass').value;
+  if (!email || !pass) { showToast('Please enter email and password!'); return; }
+  document.getElementById('portalLogin').style.display = 'none';
+  document.getElementById('portalDash').style.display = 'grid';
+  showToast('Welcome back, Jane! 🎓');
+}
+
+function portalLogout() {
+  document.getElementById('portalLogin').style.display = 'block';
+  document.getElementById('portalDash').style.display = 'none';
+  showToast('You have signed out safely.');
+}
+
+function switchPortalTab(tab, link) {
+  document.querySelectorAll('.portal-content > div').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  link.classList.add('active');
+}
+
+function payRent() {
+  const num = document.getElementById('mpesaNumber').value;
+  if (!num) { showToast('Please enter your M-Pesa number!'); return; }
+  showToast('📱 STK Push sent to ' + num + '. Check your phone!');
+}
+
+function uploadDoc() { showToast('📎 Document upload feature ready — connect to Firebase Storage!'); }
+
+function selectIssue(el) {
+  el.classList.toggle('selected');
+}
+
+function submitMaintenance() {
+  showToast('🔧 Maintenance request submitted! We\'ll respond within 24 hours.');
+  document.getElementById('maintenanceDesc').value = '';
+  document.querySelectorAll('.issue-chip').forEach(c => c.classList.remove('selected'));
+}
+
+// ══ Admin ══
+function showAdminLogin() {
+  document.getElementById('admin').scrollIntoView({ behavior: 'smooth' });
+}
+
+function adminLogin() {
+  const u = document.getElementById('aUser').value;
+  const p = document.getElementById('aPass').value;
+  if (u === 'admin' && p === 'admin') {
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    showToast('Welcome, Admin! 🔐');
+  } else {
+    showToast('⚠️ Invalid credentials. Try admin / admin');
+  }
+}
+
+function adminLogout() {
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('adminPanel').style.display = 'none';
+}
+
+function switchAdminTab(tab, btn) {
+  document.querySelectorAll('[id^="atab-"]').forEach(d => d.style.display = 'none');
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('atab-' + tab).style.display = 'block';
+  btn.classList.add('active');
+}
+
+// ══ Virtual Tour ══
+function setTourRoom(btn, name, desc) {
+  document.querySelectorAll('.tour-room-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tourRoomName').textContent = name;
+  document.querySelector('.tour-scene p').textContent = desc;
+}
+
+// ══ Maps ══
+function openMaps() {
+  window.open('https://maps.google.com/?q=WQ29+9H+Kisumu', '_blank');
+}
+
+// ══ Chatbot ══
+const chatResponses = {
+  room: 'We offer Double Rooms (shared by 2 students) at KSh 10,000/month and self-contained Bedsitters at KSh 7,500/semester.',
+  book: 'To book a room, scroll up to our Booking section or click "Book Now" on any room card. You can also call us on 0727 791 217.',
+  price: 'Double Rooms are KSh 10,000 per month per student. Bedsitters are KSh 7,500 per semester. All include WiFi!',
+  payment: 'We accept M-Pesa (primary), debit cards, and credit cards. Our M-Pesa Till Number is 1234567.',
+  location: 'We\'re located on Polyview Drive, Polyview Estate, Kisumu. Google Maps code: WQ29+9H Kisumu.',
+  wifi: 'Yes! We have high-speed fiber internet available in all rooms — 100Mbps upgraded recently!',
+  security: 'Security is a top priority. We have 24/7 manned security, secure gates, and CCTV coverage.',
+  contact: 'Call us on 0727 791 217 or WhatsApp us. We\'re available Monday–Saturday, 8am–6pm.',
+};
+
+function toggleChat() {
+  document.getElementById('chatWindow').classList.toggle('open');
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  
+  const msgs = document.getElementById('chatMessages');
+  
+  // Add user message
+  const userDiv = document.createElement('div');
+  userDiv.className = 'chat-msg user';
+  userDiv.textContent = msg;
+  msgs.appendChild(userDiv);
+  input.value = '';
+  
+  // AI response
+  setTimeout(() => {
+    const lower = msg.toLowerCase();
+    let response = 'Thanks for your question! For specific queries, please call us on 0727 791 217 or visit our hostel at Polyview Estate, Kisumu.';
+    
+    if (lower.includes('room') || lower.includes('available')) response = chatResponses.room;
+    else if (lower.includes('book') || lower.includes('reserve')) response = chatResponses.book;
+    else if (lower.includes('price') || lower.includes('cost') || lower.includes('fee') || lower.includes('ksh')) response = chatResponses.price;
+    else if (lower.includes('pay') || lower.includes('mpesa') || lower.includes('card')) response = chatResponses.payment;
+    else if (lower.includes('location') || lower.includes('where') || lower.includes('address') || lower.includes('find')) response = chatResponses.location;
+    else if (lower.includes('wifi') || lower.includes('internet') || lower.includes('net')) response = chatResponses.wifi;
+    else if (lower.includes('security') || lower.includes('safe') || lower.includes('secure')) response = chatResponses.security;
+    else if (lower.includes('contact') || lower.includes('call') || lower.includes('phone') || lower.includes('whatsapp')) response = chatResponses.contact;
+    else if (lower.includes('hello') || lower.includes('hi') || lower.includes('hey')) response = 'Hello! 👋 Welcome to Poly Annex Hostels, Kisumu. How can I help you today?';
+    
+    const botDiv = document.createElement('div');
+    botDiv.className = 'chat-msg bot';
+    botDiv.textContent = response;
+    msgs.appendChild(botDiv);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 700);
+  
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ══ Toast Notification ══
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.style.opacity = '1';
+  toast.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-50%) translateY(20px)';
+  }, 3000);
+}
+
+// ══ Set min date ══
+document.getElementById('bDate').min = new Date().toISOString().split('T')[0];
+document.getElementById('smoveDate').min = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
